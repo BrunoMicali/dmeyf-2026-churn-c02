@@ -1,0 +1,64 @@
+{
+  "procesados": {
+    "201901": {
+      "fase": "historia",
+      "segundos": 2.4
+    },
+    "201902": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201903": {
+      "fase": "historia",
+      "segundos": 1.8
+    },
+    "201904": {
+      "fase": "historia",
+      "segundos": 1.8
+    },
+    "201905": {
+      "fase": "historia",
+      "segundos": 1.7
+    },
+    "201906": {
+      "fase": "historia",
+      "segundos": 1.9
+    },
+    "201907": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201908": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201909": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201910": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201911": {
+      "fase": "historia",
+      "segundos": 2.4
+    },
+    "201912": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201907w": {
+      "fase": "calentamiento"
+    },
+    "201908w": {
+      "fase": "calentamiento"
+    },
+    "201909w": {
+      "fase": "calentamiento"
+    },
+    "201910w": {
+      "fase": "calentamiento"
+    }
+  }
+}

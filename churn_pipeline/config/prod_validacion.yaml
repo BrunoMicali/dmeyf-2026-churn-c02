@@ -1,0 +1,114 @@
+# VALIDACIÓN SÓLO CON 2019: init puntúa 201907-201912 con los 4 candidatos y evalúa 201907-201910.
+root: ../prod_val
+init:
+  source_parquet: ../data/parquet_c02
+  first: 201901
+  last: 201912
+  warm_from: 201907
+champion: E6
+models:
+  E0:
+    n_train: 3
+    seeds: 10
+    dominio: false
+    members:
+    - base
+    lags: []
+  E3:
+    n_train: 3
+    seeds: 10
+    dominio: false
+    members:
+    - base
+    lags:
+    - 1
+    - 2
+  E6:
+    n_train: 3
+    seeds: 10
+    dominio: false
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+  H1:
+    n_train: 3
+    seeds: 10
+    dominio: false
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    hist6:
+      n: 6
+      vars: 30
+train:
+  undersample: 0.1
+  threads: 14
+  rounds: 275
+  params:
+    learning_rate: 0.01703
+    num_leaves: 29
+    min_data_in_leaf: 95
+    feature_fraction: 0.1702
+    bagging_fraction: 0.5914
+    bagging_freq: 1
+    lambda_l1: 0.0284
+    lambda_l2: 0.0053
+    max_bin: 63
+  seeds:
+  - 20260920
+  - 20260921
+  - 20260922
+  - 20260923
+  - 20260924
+  - 20260925
+  - 20260926
+  - 20260927
+  - 20260928
+  - 20260929
+  - 20260930
+  - 20260931
+  - 20260932
+  - 20260933
+  - 20260934
+  - 20260935
+  - 20260936
+  - 20260937
+  - 20260938
+  - 20260939
+business:
+  gain: 1072500
+  cost: 27500
+  k_range:
+  - 6000
+  - 15000
+  k0_mult: 1.5
+  prob_threshold: 0.025
+  meseta:
+  - 8000
+  - 12000
+quality:
+  zero_off: 0.9
+  zero_base: 0.6
+  null_off: 0.9
+  null_base: 0.5
+  rows_change: 0.1
+  psi_alert: 0.25
+  max_vars_drift: 15
+  psi_score_alert: 0.1
+  gain_drop: 0.6
+  min_efficiency: 0.7
+  max_seconds: 720
+output_extra:
+- cliente_antiguedad
+- cliente_edad
+- mcuentas_saldo
+- ctrx_quarter
+- cpayroll_trx

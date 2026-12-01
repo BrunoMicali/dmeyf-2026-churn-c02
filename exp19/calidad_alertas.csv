@@ -1,0 +1,268 @@
+foto_mes,var,tipo,detalle
+201901,Visa_mconsumospesos,RANGO,p1 -22.82 → -1.7 (x0.074)
+201901,Visa_mconsumototal,RANGO,p1 -22.82 → -1.7 (x0.074)
+201901,ccomisiones_mantenimiento,CERO,64% → 42%
+201901,mcomisiones_mantenimiento,CERO,65% → 43%
+201901,mrentabilidad_annual,RANGO,p1 10.96 → 38.41 (x3.5)
+201902,ccajeros_propios_descuentos,SOBRE_REP,valor 1: 2.8% → 10.2% de los no nulos
+201903,Visa_mconsumospesos,RANGO,p1 -6.81 → -32.78 (x4.8)
+201903,Visa_mconsumototal,RANGO,p1 -6.81 → -32.78 (x4.8)
+201903,Visa_mpagado,CERO,87% → 72%
+201903,chomebanking_transacciones,RANGO,p99 55 → 254 (x4.6)
+201903,mrentabilidad_annual,RANGO,p1 0.02 → 10.72 (x5.4e+02)
+201904,Master_fultimo_cierre,RANGO,p1 cambia de signo: 1 → -1
+201904,Master_fultimo_cierre,SIGNO,negativos 0% → 72%
+201904,Master_mfinanciacion_limite,RANGO,p99 5.738e+05 → 7.1e+07 (x1.2e+02)
+201904,Visa_fultimo_cierre,SIGNO,negativos 0% → 68%
+201904,Visa_fultimo_cierre,RANGO,p1 cambia de signo: 1 → -1
+201904,Visa_mfinanciacion_limite,RANGO,p99 5.738e+05 → 6.959e+07 (x1.2e+02)
+201904,ctarjeta_visa_debitos_automaticos,CONSTANTE,un solo valor (0.0)
+201904,ctarjeta_visa_debitos_automaticos,CERO,33% → 100%
+201904,mttarjeta_visa_debitos_automaticos,CERO,33% → 100%
+201904,mttarjeta_visa_debitos_automaticos,CONSTANTE,un solo valor (0.0)
+201905,Visa_mconsumospesos,RANGO,p1 -22.82 → -6.81 (x0.3)
+201905,Visa_mconsumototal,RANGO,p1 -22.82 → -6.81 (x0.3)
+201905,ccomisiones_otras,CONSTANTE,un solo valor (0.0)
+201905,ccomisiones_otras,CERO,3% → 100%
+201905,chomebanking_transacciones,RANGO,p99 254 → 55 (x0.22)
+201905,mactivos_margen,SIGNO,negativos 61% → 0%
+201905,mactivos_margen,CONSTANTE,un solo valor (0.0)
+201905,mactivos_margen,CERO,4% → 100%
+201905,mcomisiones,CONSTANTE,un solo valor (0.0)
+201905,mcomisiones,CERO,3% → 100%
+201905,mcomisiones_otras,CERO,3% → 100%
+201905,mcomisiones_otras,CONSTANTE,un solo valor (0.0)
+201905,mpasivos_margen,CERO,1% → 100%
+201905,mpasivos_margen,CONSTANTE,un solo valor (0.0)
+201905,mrentabilidad,CERO,0% → 100%
+201905,mrentabilidad,CONSTANTE,un solo valor (0.0)
+201905,mrentabilidad_annual,CERO,0% → 100%
+201905,mrentabilidad_annual,CONSTANTE,un solo valor (0.0)
+201906,Visa_mconsumospesos,RANGO,p1 -22.82 → -1.78 (x0.078)
+201906,Visa_mconsumototal,RANGO,p1 -22.82 → -1.78 (x0.078)
+201906,Visa_mpagado,CERO,87% → 70%
+201906,chomebanking_transacciones,RANGO,p99 187 → 22 (x0.12)
+201906,cpagodeservicios,RANGO,p99 9 → 2 (x0.22)
+201906,cpagodeservicios,CERO,81% → 98%
+201906,ctransferencias_recibidas,CERO,100% → 38%
+201906,ctransferencias_recibidas,SOBRE_REP,valor 1: 0.1% → 21.9% de los no nulos
+201906,mpagodeservicios,RANGO,"p99 2.933e+04 → 3,980 (x0.14)"
+201906,mpagodeservicios,CERO,81% → 98%
+201906,mrentabilidad_annual,RANGO,p1 10.72 → 0.02 (x0.0019)
+201906,mtransferencias_recibidas,CERO,100% → 38%
+201907,Master_Fvencimiento,RANGO,p99 -60 → -183 (x3)
+201907,Master_fultimo_cierre,CERO,0% → 63%
+201907,Visa_fultimo_cierre,CERO,0% → 66%
+201907,Visa_mconsumospesos,RANGO,p1 -6.81 → -24.15 (x3.5)
+201907,Visa_mconsumototal,RANGO,p1 -6.81 → -24.15 (x3.5)
+201907,cmobile_app_trx,NULOS,100% → 0%
+201907,cmobile_app_trx,CERO,0% → 48%
+201907,cpagodeservicios,CERO,81% → 98%
+201907,ctransferencias_recibidas,SOBRE_REP,valor 1: 0.1% → 23.7% de los no nulos
+201907,ctransferencias_recibidas,CERO,100% → 40%
+201907,mpagodeservicios,CERO,81% → 98%
+201907,mpagodeservicios,RANGO,"p99 2.933e+04 → 3,924 (x0.13)"
+201907,mrentabilidad,RANGO,"p1 -384.8 → -1,362 (x3.5)"
+201907,mtransferencias_recibidas,CERO,100% → 40%
+201907,tmobile_app,CERO,0% → 47%
+201907,tmobile_app,SOBRE_REP,valor 1: 0.0% → 52.8% de los no nulos
+201907,tmobile_app,NULOS,100% → 0%
+201908,Visa_mconsumospesos,RANGO,p1 -6.81 → -79.93 (x12)
+201908,Visa_mconsumototal,RANGO,p1 -6.81 → -79.93 (x12)
+201908,cmobile_app_trx,CERO,0% → 47%
+201908,cmobile_app_trx,NULOS,100% → 0%
+201908,minversion1_pesos,RANGO,p99 3.597e+05 → 1.176e+05 (x0.33)
+201908,mrentabilidad,RANGO,"p1 -771.8 → -2,423 (x3.1)"
+201908,mtarjeta_master_descuentos,RANGO,p99 703.4 → 173.8 (x0.25)
+201908,tmobile_app,CERO,0% → 46%
+201908,tmobile_app,NULOS,100% → 0%
+201908,tmobile_app,SOBRE_REP,valor 1: 0.0% → 53.6% de los no nulos
+201909,Visa_mpagado,CERO,87% → 71%
+201909,Visa_msaldopesos,RANGO,p1 -14.38 → -61.53 (x4.3)
+201909,Visa_msaldototal,RANGO,p1 -16.57 → -69.98 (x4.2)
+201909,mcomisiones,RANGO,p1 -118.2 → -572.5 (x4.8)
+201909,mcomisiones_otras,RANGO,p1 -118.1 → -572.5 (x4.8)
+201910,ccajeros_propios_descuentos,CONSTANTE,un solo valor (0.0)
+201910,ccomisiones_otras,CONSTANTE,un solo valor (0.0)
+201910,ccomisiones_otras,CERO,3% → 100%
+201910,chomebanking_transacciones,CONSTANTE,un solo valor (0.0)
+201910,chomebanking_transacciones,CERO,44% → 100%
+201910,ctarjeta_master_descuentos,CONSTANTE,un solo valor (0.0)
+201910,ctarjeta_visa_descuentos,CONSTANTE,un solo valor (0.0)
+201910,mactivos_margen,SIGNO,negativos 71% → 0%
+201910,mactivos_margen,CERO,4% → 100%
+201910,mactivos_margen,CONSTANTE,un solo valor (0.0)
+201910,mcajeros_propios_descuentos,CONSTANTE,un solo valor (0.0)
+201910,mcomisiones,CERO,3% → 100%
+201910,mcomisiones,CONSTANTE,un solo valor (0.0)
+201910,mcomisiones_otras,CONSTANTE,un solo valor (0.0)
+201910,mcomisiones_otras,CERO,3% → 100%
+201910,mpasivos_margen,CERO,1% → 100%
+201910,mpasivos_margen,CONSTANTE,un solo valor (0.0)
+201910,mrentabilidad,SIGNO,negativos 11% → 0%
+201910,mrentabilidad,CERO,0% → 100%
+201910,mrentabilidad,CONSTANTE,un solo valor (0.0)
+201910,mrentabilidad_annual,CERO,0% → 100%
+201910,mrentabilidad_annual,CONSTANTE,un solo valor (0.0)
+201910,mtarjeta_master_descuentos,CONSTANTE,un solo valor (0.0)
+201910,mtarjeta_visa_descuentos,CONSTANTE,un solo valor (0.0)
+201911,Visa_mconsumospesos,RANGO,p1 -22.21 → -6.41 (x0.29)
+201911,Visa_mconsumototal,RANGO,p1 -22.21 → -6.41 (x0.29)
+201911,Visa_msaldopesos,RANGO,p1 -14.38 → -0.39 (x0.027)
+201911,Visa_msaldototal,RANGO,p1 -25.5 → -2.53 (x0.099)
+201911,chomebanking_transacciones,CERO,45% → 20%
+201911,chomebanking_transacciones,UNIDADES,mediana ≠0 4.5 → 40 (x10)
+201911,mforex_sell,RANGO,p99 1.091e+04 → 234.6 (x0.022)
+201911,mforex_sell,SOBRE_REP,valor 234.6: 1.1% → 13.0% de los no nulos
+201911,mrentabilidad_annual,RANGO,"p1 -32.33 → -3,204 (x99)"
+201912,chomebanking_transacciones,RANGO,p99 20 → 336 (x17)
+201912,chomebanking_transacciones,CERO,45% → 19%
+201912,mcomisiones,RANGO,p1 -445.3 → -68.58 (x0.15)
+201912,mcomisiones_otras,RANGO,p1 -445.3 → -68.58 (x0.15)
+201912,mforex_sell,SOBRE_REP,valor 234.6: 3.4% → 21.8% de los no nulos
+201912,mforex_sell,RANGO,p99 1.091e+04 → 234.6 (x0.022)
+201912,mrentabilidad_annual,RANGO,"p1 -646 → -5,640 (x8.7)"
+202001,Visa_msaldopesos,RANGO,p1 -5.06 → -18.97 (x3.7)
+202001,Visa_msaldototal,RANGO,p1 -7.3 → -26.56 (x3.6)
+202001,cforex,CERO,73% → 93%
+202001,cforex_sell,CERO,75% → 95%
+202001,mcomisiones,RANGO,"p99 5,754 → 2.047e+04 (x3.6)"
+202001,mcomisiones,RANGO,p1 -68.58 → -924.9 (x13)
+202001,mcomisiones_otras,RANGO,"p99 5,795 → 2.048e+04 (x3.5)"
+202001,mcomisiones_otras,RANGO,p1 -68.58 → -924.9 (x13)
+202001,mforex_buy,RANGO,p99 762.5 → 117.3 (x0.15)
+202001,mforex_sell,CERO,75% → 95%
+202002,Visa_msaldopesos,RANGO,p1 -5.06 → -35.77 (x7.1)
+202002,Visa_msaldototal,RANGO,p1 -7.3 → -76.11 (x10)
+202002,ccajeros_propios_descuentos,CONSTANTE,un solo valor (0.0)
+202002,ctarjeta_master_descuentos,CONSTANTE,un solo valor (0.0)
+202002,ctarjeta_visa_descuentos,CONSTANTE,un solo valor (0.0)
+202002,mcajeros_propios_descuentos,CONSTANTE,un solo valor (0.0)
+202002,mforex_buy,RANGO,p99 363.6 → 42.65 (x0.12)
+202002,mpasivos_margen,RANGO,p1 -179.4 → -613.2 (x3.4)
+202002,mtarjeta_master_descuentos,CONSTANTE,un solo valor (0.0)
+202002,mtarjeta_visa_descuentos,CONSTANTE,un solo valor (0.0)
+202003,Visa_msaldopesos,RANGO,p1 -18.97 → -170.1 (x9)
+202003,Visa_msaldototal,RANGO,p1 -26.56 → -396.9 (x15)
+202003,mforex_buy,RANGO,p99 117.3 → 14.89 (x0.13)
+202004,Master_mconsumosdolares,RANGO,p99 473.4 → 103.2 (x0.22)
+202004,Master_msaldodolares,RANGO,"p99 8,150 → 1,903 (x0.23)"
+202004,Visa_mconsumosdolares,RANGO,p99 578.1 → 159.9 (x0.28)
+202004,Visa_msaldodolares,RANGO,"p99 2.943e+04 → 8,452 (x0.29)"
+202004,Visa_msaldopesos,RANGO,p1 -35.77 → -460.4 (x13)
+202004,Visa_msaldototal,RANGO,"p1 -76.11 → -1,000 (x13)"
+202004,ccajas_transacciones,CERO,75% → 97%
+202004,cforex_sell,SOBRE_REP,valor 1: 4.5% → 13.7% de los no nulos
+202004,mcajeros_propios_descuentos,RANGO,p99 440.3 → 106.9 (x0.24)
+202004,mcomisiones,RANGO,p1 -836.1 → -173.2 (x0.21)
+202004,mcomisiones_mantenimiento,RANGO,"p1 -1,365 → -192.9 (x0.14)"
+202004,mcomisiones_otras,RANGO,p1 -836.1 → -173.2 (x0.21)
+202004,mforex_sell,SOBRE_REP,valor 234.6: 3.6% → 12.9% de los no nulos
+202005,Master_mconsumosdolares,RANGO,p99 306.2 → 72.83 (x0.24)
+202005,Master_mpagosdolares,RANGO,p99 277.6 → 60.76 (x0.22)
+202005,Master_msaldodolares,RANGO,"p99 4,514 → 1,372 (x0.3)"
+202005,Master_msaldopesos,RANGO,"p1 -402 → -1,298 (x3.2)"
+202005,Master_msaldototal,RANGO,"p1 -645.2 → -2,005 (x3.1)"
+202005,Visa_mpagado,CERO,87% → 71%
+202005,Visa_mpagosdolares,RANGO,p99 410.6 → 108 (x0.26)
+202005,Visa_msaldopesos,RANGO,p1 -170.1 → -1.45e+04 (x85)
+202005,Visa_msaldototal,RANGO,p1 -396.9 → -1.454e+04 (x37)
+202005,cforex,SOBRE_REP,valor 1: 5.2% → 24.2% de los no nulos
+202005,cforex,CERO,94% → 74%
+202005,cforex_sell,SOBRE_REP,valor 1: 4.5% → 24.1% de los no nulos
+202005,cforex_sell,CERO,95% → 74%
+202005,mcajeros_propios_descuentos,RANGO,p99 106.9 → 364.3 (x3.4)
+202005,mforex_sell,SOBRE_REP,valor 234.6: 3.6% → 23.5% de los no nulos
+202005,mforex_sell,CERO,95% → 74%
+202005,mpasivos_margen,RANGO,"p1 -394 → -2,052 (x5.2)"
+202006,Master_fultimo_cierre,RANGO,p1 cambia de signo: 4 → -1
+202006,Master_fultimo_cierre,SIGNO,negativos 0% → 76%
+202006,Master_mpagosdolares,RANGO,p99 174.8 → 41.05 (x0.23)
+202006,Visa_fultimo_cierre,SIGNO,negativos 0% → 71%
+202006,Visa_fultimo_cierre,RANGO,p1 cambia de signo: 4 → -1
+202006,Visa_mfinanciacion_limite,RANGO,"p1 2.534e+04 → 5,542 (x0.22)"
+202006,Visa_mpagosdolares,RANGO,p99 281.7 → 78.64 (x0.28)
+202006,Visa_msaldopesos,RANGO,p1 -460.4 → -2.029e+04 (x44)
+202006,Visa_msaldototal,RANGO,"p1 -1,000 → -1.949e+04 (x19)"
+202006,active_quarter,CONSTANTE,un solo valor (0.0)
+202006,active_quarter,CERO,2% → 100%
+202006,catm_trx,CONSTANTE,un solo valor (0.0)
+202006,catm_trx,CERO,65% → 100%
+202006,catm_trx_other,CONSTANTE,un solo valor (0.0)
+202006,catm_trx_other,CERO,82% → 100%
+202006,ccajas_consultas,CONSTANTE,un solo valor (0.0)
+202006,ccajas_depositos,CONSTANTE,un solo valor (0.0)
+202006,ccajas_extracciones,CONSTANTE,un solo valor (0.0)
+202006,ccajas_otras,CONSTANTE,un solo valor (0.0)
+202006,ccajas_transacciones,CONSTANTE,un solo valor (0.0)
+202006,ccajeros_propios_descuentos,CONSTANTE,un solo valor (0.0)
+202006,ccallcenter_transacciones,CONSTANTE,un solo valor (0.0)
+202006,ccheques_depositados,CONSTANTE,un solo valor (0.0)
+202006,ccheques_depositados_rechazados,CONSTANTE,un solo valor (0.0)
+202006,ccheques_emitidos,CONSTANTE,un solo valor (0.0)
+202006,ccheques_emitidos_rechazados,CONSTANTE,un solo valor (0.0)
+202006,ccomisiones_otras,CERO,3% → 100%
+202006,ccomisiones_otras,CONSTANTE,un solo valor (0.0)
+202006,cextraccion_autoservicio,CERO,56% → 100%
+202006,cextraccion_autoservicio,CONSTANTE,un solo valor (0.0)
+202006,cforex,CERO,84% → 69%
+202006,cforex_sell,CERO,85% → 69%
+202006,chomebanking_transacciones,CONSTANTE,un solo valor (0.0)
+202006,chomebanking_transacciones,CERO,19% → 100%
+202006,cmobile_app_trx,CONSTANTE,un solo valor (0.0)
+202006,cmobile_app_trx,CERO,40% → 100%
+202006,ctarjeta_debito_transacciones,CONSTANTE,un solo valor (0.0)
+202006,ctarjeta_debito_transacciones,CERO,38% → 100%
+202006,ctarjeta_master_descuentos,CONSTANTE,un solo valor (0.0)
+202006,ctarjeta_master_transacciones,CERO,66% → 100%
+202006,ctarjeta_master_transacciones,CONSTANTE,un solo valor (0.0)
+202006,ctarjeta_visa_descuentos,CONSTANTE,un solo valor (0.0)
+202006,ctarjeta_visa_transacciones,CONSTANTE,un solo valor (0.0)
+202006,ctarjeta_visa_transacciones,CERO,16% → 100%
+202006,internet,CERO,9% → 100%
+202006,internet,CONSTANTE,un solo valor (0.0)
+202006,mactivos_margen,CERO,5% → 100%
+202006,mactivos_margen,SIGNO,negativos 67% → 0%
+202006,mactivos_margen,CONSTANTE,un solo valor (0.0)
+202006,matm,CERO,65% → 100%
+202006,matm,CONSTANTE,un solo valor (0.0)
+202006,matm_other,CERO,82% → 100%
+202006,matm_other,CONSTANTE,un solo valor (0.0)
+202006,mautoservicio,CERO,38% → 100%
+202006,mautoservicio,CONSTANTE,un solo valor (0.0)
+202006,mcajeros_propios_descuentos,CONSTANTE,un solo valor (0.0)
+202006,mcheques_depositados,CONSTANTE,un solo valor (0.0)
+202006,mcheques_depositados_rechazados,CONSTANTE,un solo valor (0.0)
+202006,mcheques_emitidos,CONSTANTE,un solo valor (0.0)
+202006,mcheques_emitidos_rechazados,CONSTANTE,un solo valor (0.0)
+202006,mcomisiones,CONSTANTE,un solo valor (0.0)
+202006,mcomisiones,CERO,3% → 100%
+202006,mcomisiones_otras,CERO,3% → 100%
+202006,mcomisiones_otras,CONSTANTE,un solo valor (0.0)
+202006,mcuentas_saldo,CERO,1% → 100%
+202006,mcuentas_saldo,CONSTANTE,un solo valor (0.0)
+202006,mcuentas_saldo,SIGNO,negativos 18% → 0%
+202006,mextraccion_autoservicio,CERO,56% → 100%
+202006,mextraccion_autoservicio,CONSTANTE,un solo valor (0.0)
+202006,mforex_sell,CERO,85% → 69%
+202006,mpagodeservicios,RANGO,"p99 3,711 → 529.6 (x0.14)"
+202006,mpasivos_margen,CERO,2% → 100%
+202006,mpasivos_margen,CONSTANTE,un solo valor (0.0)
+202006,mprestamos_hipotecarios,RANGO,p99 7.217e+04 → 2.556e+05 (x3.5)
+202006,mprestamos_prendarios,RANGO,p99 4.662e+04 → 2.317e+05 (x5)
+202006,mrentabilidad,CERO,0% → 100%
+202006,mrentabilidad,CONSTANTE,un solo valor (0.0)
+202006,mrentabilidad,SIGNO,negativos 19% → 0%
+202006,mrentabilidad_annual,CERO,0% → 100%
+202006,mrentabilidad_annual,CONSTANTE,un solo valor (0.0)
+202006,mtarjeta_master_consumo,CERO,66% → 100%
+202006,mtarjeta_master_consumo,CONSTANTE,un solo valor (0.0)
+202006,mtarjeta_master_descuentos,CONSTANTE,un solo valor (0.0)
+202006,mtarjeta_visa_consumo,CERO,16% → 100%
+202006,mtarjeta_visa_consumo,CONSTANTE,un solo valor (0.0)
+202006,mtarjeta_visa_descuentos,CONSTANTE,un solo valor (0.0)
+202006,tcallcenter,CONSTANTE,un solo valor (0.0)
+202006,thomebanking,CONSTANTE,un solo valor (0.0)
+202006,thomebanking,CERO,26% → 100%
+202006,tmobile_app,CERO,40% → 100%
+202006,tmobile_app,CONSTANTE,un solo valor (0.0)

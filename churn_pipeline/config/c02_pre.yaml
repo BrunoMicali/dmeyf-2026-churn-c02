@@ -1,0 +1,42 @@
+# PREPANDEMIA: etiquetas que sólo dependen de meses <= 202002 (T <= 201912). Misma configuración que c02_backtest.yaml.
+# Backtest con origen móvil + holdout (DMEyF C02). Rutas relativas a la carpeta churn_pipeline/.
+parquet: ../data/parquet_c02       # salida de: python -m churn.ingest <csv.gz> ../data/parquet_c02
+quality: ../quality_c02            # salida de: scripts/profile_months.py (usa broken_vars.csv)
+frames:  ../frames_c02             # meses ya transformados (se generan una vez)
+out:     ../backtest_c02_pre   # prepandemia
+
+business:                          # valores de C01: CONFIRMAR en el reglamento de C02
+  gain: 1072500
+  cost: 27500
+  k_range: [8000, 15000]           # para 164.647 clientes; se escala por mes con ref_clients
+  ref_clients: 164647
+  k_fixed: 11000
+  k0_mult: 1.5                     # regla de C01: K = 1,5 x K0
+  prob_threshold: 0.025            # equilibrio = cost / (gain + cost)
+  meseta: [9500, 12500, 250]       # ganancia media para K en este rango
+
+undersample: 0.1                   # fracción conservada de los negativos de cada miembro
+threads: 2
+rounds: 275
+params:                            # hiperparámetros de E en C01 (folds de 1-2 meses: re-optimizar)
+  learning_rate: 0.01703
+  num_leaves: 29
+  min_data_in_leaf: 95
+  feature_fraction: 0.1702
+  bagging_fraction: 0.5914
+  bagging_freq: 1
+  lambda_l1: 0.0284
+  lambda_l2: 0.0053
+  max_bin: 63
+seeds: [20260920, 20260921, 20260922, 20260923, 20260924, 20260925, 20260926, 20260927, 20260928, 20260929]
+
+# Folds prepandemia: la etiqueta de T depende de T+2 <= 202002. Historia: con 3 meses y 2 lags el primer T posible es 201907.
+dev_folds: [201909, 201910, 201911]   # sólo folds con >= 5 meses de historia (las fases necesitan ver cada fase al entrenar)
+holdout: 201912                    # NO tocar hasta decidir todo; correr una sola vez con --holdout
+
+variants:
+  a7:      {n_train: 7, seeds: 3, members: [base]}
+  a7_f4:   {n_train: 7, seeds: 3, members: [base], fases: [4]}
+  a7_f432: {n_train: 7, seeds: 3, members: [base], fases: [4, 3, 2]}
+  n3: {n_train: 3, seeds: 3}
+  n6: {n_train: 6, seeds: 3}

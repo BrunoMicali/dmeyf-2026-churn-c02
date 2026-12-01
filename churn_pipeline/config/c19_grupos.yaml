@@ -1,0 +1,750 @@
+# generado por scripts/grupos_config.py
+frames: ../prod_val/state/frames
+eda: ../prod_val/state/eda
+broken_json: ../prod_val/state/broken.json
+out: ../exp_grupos
+business:
+  gain: 1072500
+  cost: 27500
+  k_range:
+  - 4000
+  - 15000
+  k0_mult: 1.5
+  prob_threshold: 0.025
+ladder_meseta:
+- 0.025
+- 0.045
+undersample: 0.1
+threads: 4
+rounds: 275
+params:
+  learning_rate: 0.01703
+  num_leaves: 29
+  min_data_in_leaf: 95
+  feature_fraction: 0.1702
+  bagging_fraction: 0.5914
+  bagging_freq: 1
+  lambda_l1: 0.0284
+  lambda_l2: 0.0053
+  max_bin: 63
+seeds:
+- 20260920
+- 20260921
+- 20260922
+- 20260923
+- 20260924
+- 20260925
+- 20260926
+- 20260927
+- 20260928
+- 20260929
+- 20260930
+- 20260931
+- 20260932
+- 20260933
+- 20260934
+- 20260935
+- 20260936
+- 20260937
+- 20260938
+- 20260939
+- 20260940
+- 20260941
+- 20260942
+- 20260943
+- 20260944
+- 20260945
+- 20260946
+- 20260947
+- 20260948
+- 20260949
+dev_folds:
+- 201907
+- 201908
+- 201909
+- 201910
+variants:
+  G_REF:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+  SIN_actividad:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - active_quarter
+    - ctrx_quarter
+  SIN_perfil:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cliente_antiguedad
+    - cliente_edad
+    - cliente_vip
+  SIN_homebanking_app:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - chomebanking_transacciones
+    - cmobile_app_trx
+    - internet
+    - thomebanking
+    - tmobile_app
+  SIN_rentabilidad:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - mactivos_margen
+    - mpasivos_margen
+    - mrentabilidad
+    - mrentabilidad_annual
+  SIN_comisiones:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccomisiones_mantenimiento
+    - ccomisiones_otras
+    - mcomisiones
+    - mcomisiones_mantenimiento
+    - mcomisiones_otras
+  SIN_cuentas_saldos:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccaja_ahorro
+    - ccuenta_corriente
+    - cdescubierto_preacordado
+    - cproductos
+    - mcaja_ahorro
+    - mcaja_ahorro_adicional
+    - mcaja_ahorro_dolares
+    - mcuenta_corriente
+    - mcuenta_corriente_adicional
+    - mcuentas_saldo
+    - tcuentas
+  SIN_debito_autoservicio:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cextraccion_autoservicio
+    - ctarjeta_debito
+    - ctarjeta_debito_transacciones
+    - mautoservicio
+    - mextraccion_autoservicio
+  SIN_consumo_tarjetas:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ctarjeta_master
+    - ctarjeta_master_transacciones
+    - ctarjeta_visa
+    - ctarjeta_visa_transacciones
+    - mtarjeta_master_consumo
+    - mtarjeta_visa_consumo
+  SIN_prestamos:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cprestamos_hipotecarios
+    - cprestamos_personales
+    - cprestamos_prendarios
+    - mprestamos_hipotecarios
+    - mprestamos_personales
+    - mprestamos_prendarios
+  SIN_inversiones:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cinversion1
+    - cinversion2
+    - cplazo_fijo
+    - minversion1_dolares
+    - minversion1_pesos
+    - minversion2
+    - mplazo_fijo_dolares
+    - mplazo_fijo_pesos
+  SIN_seguros:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccaja_seguridad
+    - cseguro_accidentes_personales
+    - cseguro_auto
+    - cseguro_vida
+    - cseguro_vivienda
+  SIN_sueldo:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cpayroll2_trx
+    - cpayroll_trx
+    - mpayroll
+    - mpayroll2
+  SIN_debitos_automaticos:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccuenta_debitos_automaticos
+    - ctarjeta_master_debitos_automaticos
+    - ctarjeta_visa_debitos_automaticos
+    - mcuenta_debitos_automaticos
+    - mttarjeta_master_debitos_automaticos
+    - mttarjeta_visa_debitos_automaticos
+  SIN_pagos:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cpagodeservicios
+    - cpagomiscuentas
+    - mpagodeservicios
+    - mpagomiscuentas
+  SIN_descuentos:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccajeros_propios_descuentos
+    - ctarjeta_master_descuentos
+    - ctarjeta_visa_descuentos
+    - mcajeros_propios_descuentos
+    - mtarjeta_master_descuentos
+    - mtarjeta_visa_descuentos
+  SIN_forex:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - cforex
+    - cforex_buy
+    - cforex_sell
+    - mforex_buy
+    - mforex_sell
+  SIN_transferencias:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ctransferencias_emitidas
+    - ctransferencias_recibidas
+    - mtransferencias_emitidas
+    - mtransferencias_recibidas
+  SIN_cheques:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccheques_depositados
+    - ccheques_depositados_rechazados
+    - ccheques_emitidos
+    - ccheques_emitidos_rechazados
+    - mcheques_depositados
+    - mcheques_depositados_rechazados
+    - mcheques_emitidos
+    - mcheques_emitidos_rechazados
+  SIN_callcenter:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccallcenter_transacciones
+    - tcallcenter
+  SIN_cajas:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - ccajas_consultas
+    - ccajas_depositos
+    - ccajas_extracciones
+    - ccajas_otras
+    - ccajas_transacciones
+  SIN_cajeros_atm:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - catm_trx
+    - catm_trx_other
+    - matm
+    - matm_other
+  SIN_resumen_master:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - Master_cadelantosefectivo
+    - Master_cconsumos
+    - Master_delinquency
+    - Master_madelantodolares
+    - Master_madelantopesos
+    - Master_mconsumosdolares
+    - Master_mconsumospesos
+    - Master_mconsumototal
+    - Master_mfinanciacion_limite
+    - Master_mlimitecompra
+    - Master_mpagado
+    - Master_mpagominimo
+    - Master_mpagosdolares
+    - Master_mpagospesos
+    - Master_msaldodolares
+    - Master_msaldopesos
+    - Master_msaldototal
+    - Master_status
+  SIN_resumen_visa:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    drop:
+    - Visa_cadelantosefectivo
+    - Visa_cconsumos
+    - Visa_delinquency
+    - Visa_madelantodolares
+    - Visa_madelantopesos
+    - Visa_mconsumosdolares
+    - Visa_mconsumospesos
+    - Visa_mconsumototal
+    - Visa_mfinanciacion_limite
+    - Visa_mlimitecompra
+    - Visa_mpagado
+    - Visa_mpagominimo
+    - Visa_mpagosdolares
+    - Visa_mpagospesos
+    - Visa_msaldodolares
+    - Visa_msaldopesos
+    - Visa_msaldototal
+    - Visa_status
+  SIN_FECHAS:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: false
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+  SIN_HIST6:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8

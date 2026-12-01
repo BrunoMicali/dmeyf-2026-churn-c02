@@ -1,0 +1,40 @@
+{
+ "201901": [],
+ "201902": [],
+ "201903": [],
+ "201904": [
+  "ctarjeta_visa_debitos_automaticos",
+  "mttarjeta_visa_debitos_automaticos"
+ ],
+ "201905": [
+  "ccomisiones_otras",
+  "mactivos_margen",
+  "mcomisiones",
+  "mcomisiones_otras",
+  "mpasivos_margen",
+  "mrentabilidad",
+  "mrentabilidad_annual"
+ ],
+ "201906": [],
+ "201907": [],
+ "201908": [],
+ "201909": [],
+ "201910": [
+  "ccajeros_propios_descuentos",
+  "ccomisiones_otras",
+  "chomebanking_transacciones",
+  "ctarjeta_master_descuentos",
+  "ctarjeta_visa_descuentos",
+  "mactivos_margen",
+  "mcajeros_propios_descuentos",
+  "mcomisiones",
+  "mcomisiones_otras",
+  "mpasivos_margen",
+  "mrentabilidad",
+  "mrentabilidad_annual",
+  "mtarjeta_master_descuentos",
+  "mtarjeta_visa_descuentos"
+ ],
+ "201911": [],
+ "201912": []
+}

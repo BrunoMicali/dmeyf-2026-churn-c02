@@ -1,0 +1,85 @@
+{
+ "mes": 202006,
+ "etapas": {
+  "leer": 5.8,
+  "calidad": 0.3,
+  "etiquetas": 19.4,
+  "variables": 5.3,
+  "modelos": 206.7,
+  "salida": 3.4,
+  "evaluacion": 1.6,
+  "monitoreo": 1.2
+ },
+ "alertas": [
+  "47 variables rotas o apagadas (se anulan): active_quarter, catm_trx, catm_trx_other, ccajas_consultas, ccajas_depositos, ccajas_extracciones, ccajas_otras, ccajas_transacciones, ccajeros_propios_descuentos, ccallcenter_transacciones",
+  "adaptaci\u00f3n: los modelos se reentrenaron sin las 47 variables rotas del mes"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 25.9,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 562,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 80.7,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 477,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 25.0,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 97,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "retador_perfiles",
+   "segundos": 75.1,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 579,
+   "sin_rotas": 47
+  }
+ ],
+ "filas": 152712,
+ "rotas": 47,
+ "K0": 3452,
+ "K": 4315,
+ "clientes": 152712,
+ "evaluado": 202004,
+ "vars_drift": 48,
+ "psi_mediana": 0.007298657571236489,
+ "psi_puntaje": 0.1554207302257355,
+ "top_drift": "ctrx_quarter, cpayroll_trx, mpayroll, ctransferencias_recibidas, ctransferencias_emitidas"
+}

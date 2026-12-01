@@ -1,0 +1,64 @@
+{
+ "mes": 202001,
+ "etapas": {
+  "leer": 6.1,
+  "calidad": 0.4,
+  "etiquetas": 12.3,
+  "variables": 5.7,
+  "modelos": 39.3,
+  "salida": 3.2,
+  "evaluacion": 1.1,
+  "monitoreo": 1.3
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_perfiles",
+   "segundos": 39.3,
+   "train": [
+    201909,
+    201910,
+    201911
+   ],
+   "inter": [
+    201912
+   ],
+   "variables": 879,
+   "sin_rotas": 0
+  }
+ ],
+ "filas": 142929,
+ "rotas": 0,
+ "K0": 4648,
+ "K": 5810,
+ "clientes": 142929,
+ "evaluado": 201911,
+ "vars_drift": 2,
+ "psi_mediana": 0.0006859512592822614,
+ "psi_puntaje": 0.11051181089633022,
+ "top_drift": "mforex_sell, chomebanking_transacciones, cforex, cforex_sell, cmobile_app_trx"
+}

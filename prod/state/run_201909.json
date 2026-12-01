@@ -1,0 +1,50 @@
+{
+ "mes": 201909,
+ "etapas": {
+  "leer": 0.2,
+  "calidad": 0.2,
+  "etiquetas": 5.3,
+  "variables": 2.2,
+  "modelos": 0.0,
+  "salida": 0.0,
+  "evaluacion": 0.2,
+  "monitoreo": 1.0
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  }
+ ],
+ "filas": 133419,
+ "rotas": 0,
+ "K0": 5012,
+ "K": 7518,
+ "clientes": 133419,
+ "evaluado": 201907,
+ "vars_drift": 0,
+ "psi_mediana": 0.0005304601067422317,
+ "psi_puntaje": 0.21041711755020298,
+ "top_drift": "mrentabilidad, ctransferencias_recibidas, mtransferencias_recibidas, Visa_mconsumosdolares, mactivos_margen"
+}

@@ -1,0 +1,35 @@
+# PRUEBA EN PRODUCCIÓN (2020) de lo que en 2019 no se puede medir: lag 7 del puntaje. Retador, no define el campeón.
+# PUNTAJE HISTÓRICO como variable (sólo 2019). S0 = puntuador sin lags (3 miembros) que puede correr desde 201903;
+# sus puntajes fuera de muestra alimentan score_lag de H1. Folds evaluables: 201908-201910 (lag 1), 201909-201910 (lags 1-2).
+frames: ../prod2/state/frames
+eda: ../prod2/state/eda
+broken_json: ../prod2/state/broken.json
+out: ../exp20
+business: {gain: 1072500, cost: 27500, k_range: [4000, 15000], k0_mult: 1.5, prob_threshold: 0.025}
+ladder_meseta: [0.025, 0.045]
+undersample: 0.1
+threads: 2
+rounds: 275
+params: {learning_rate: 0.01703, num_leaves: 29, min_data_in_leaf: 95, feature_fraction: 0.1702,
+         bagging_fraction: 0.5914, bagging_freq: 1, lambda_l1: 0.0284, lambda_l2: 0.0053, max_bin: 63}
+seeds: [20260920, 20260921, 20260922, 20260923, 20260924, 20260925, 20260926, 20260927, 20260928, 20260929]
+dev_folds: [201907, 201908, 201909, 201910]
+variants:
+  S0:     {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [], dominio: false}
+  SL137:  {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, score_lag: {dirs: [../exp20/S0, ../exp19/S0], lags: [1, 3, 7]}}
+  B3:     {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, baja3: {n_train: 3}}
+  VEL:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, vel: true}
+  BAL:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, bal: true}
+  SL13:   {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, score_lag: {dirs: [../exp20/S0, ../exp19/S0], lags: [1, 3]}}
+  IPC:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, monto: ipc}
+  RANKM:  {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, rank_mes: true}
+  REG:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, params: {min_data_in_leaf: 400, lambda_l1: 1.0, lambda_l2: 20.0, num_leaves: 20, min_gain_to_split: 0.5}}
+  # modelo congelado (pipeline de entrenamiento offline): entrenado una vez con 2019, sin reentrenar en producción
+  FIJO:       {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, train_fijo: [201908, 201909, 201910], inter_fijo: [201911]}
+  FIJO_RANKM: {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, train_fijo: [201908, 201909, 201910], inter_fijo: [201911], rank_mes: true}
+  # sin las etiquetas de la cuarentena (salidas de abril 2020: BAJA+2 de 202002 y BAJA+1/BAJA+2 de 202003)
+  SINCUAR:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, excluir: [202002, 202003]}
+  W6:     {n_train: 6, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, undersample: 0.1}
+  FECHAS: {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, fechas: true}
+  DIV:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}}
+  DIVF:   {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, drop_broken_T: true, fechas: true, params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}}

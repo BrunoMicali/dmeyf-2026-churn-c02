@@ -1,0 +1,67 @@
+{
+ "mes": 202001,
+ "etapas": {
+  "leer": 7.5,
+  "calidad": 0.5,
+  "etiquetas": 16.0,
+  "variables": 9.6,
+  "modelos": 191.1,
+  "salida": 1.6,
+  "evaluacion": 0.2,
+  "monitoreo": 1.3
+ },
+ "alertas": [
+  "cantidad de clientes cambi\u00f3 +11% contra la mediana hist\u00f3rica"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 106.6,
+   "train": [
+    201909,
+    201910,
+    201911
+   ],
+   "inter": [
+    201912
+   ],
+   "variables": 862
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 55.6,
+   "train": [
+    201909,
+    201910,
+    201911
+   ],
+   "inter": [
+    201912
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 28.9,
+   "train": [
+    201909,
+    201910,
+    201911
+   ],
+   "inter": [
+    201912
+   ],
+   "variables": 144
+  }
+ ],
+ "filas": 142929,
+ "rotas": 0,
+ "K0": 4648,
+ "K": 6972,
+ "clientes": 142929,
+ "evaluado": 201911,
+ "vars_drift": 2,
+ "psi_mediana": 0.0006859512592822614,
+ "psi_puntaje": 0.11051181089633022,
+ "top_drift": "mforex_sell, chomebanking_transacciones, cforex, cforex_sell, cmobile_app_trx"
+}

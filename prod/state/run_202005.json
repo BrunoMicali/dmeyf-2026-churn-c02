@@ -1,0 +1,65 @@
+{
+ "mes": 202005,
+ "etapas": {
+  "leer": 7.7,
+  "calidad": 0.5,
+  "etiquetas": 16.2,
+  "variables": 7.6,
+  "modelos": 230.4,
+  "salida": 1.1,
+  "evaluacion": 0.3,
+  "monitoreo": 1.4
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 109.2,
+   "train": [
+    202001,
+    202002,
+    202003
+   ],
+   "inter": [
+    202004
+   ],
+   "variables": 862
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 109.6,
+   "train": [
+    202001,
+    202002,
+    202003
+   ],
+   "inter": [
+    202004
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 11.6,
+   "train": [
+    202001,
+    202002,
+    202003
+   ],
+   "inter": [
+    202004
+   ],
+   "variables": 144
+  }
+ ],
+ "filas": 150267,
+ "rotas": 0,
+ "K0": 4243,
+ "K": 6364,
+ "clientes": 150267,
+ "evaluado": 202003,
+ "vars_drift": 0,
+ "psi_mediana": 0.0005865383212008833,
+ "psi_puntaje": 0.060231101189968224,
+ "top_drift": "ccajas_transacciones, Visa_mpagado, ctransferencias_emitidas, mpasivos_margen, Visa_msaldototal"
+}

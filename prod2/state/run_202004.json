@@ -1,0 +1,64 @@
+{
+ "mes": 202004,
+ "etapas": {
+  "leer": 10.4,
+  "calidad": 0.4,
+  "etiquetas": 22.1,
+  "variables": 9.6,
+  "modelos": 148.0,
+  "salida": 3.5,
+  "evaluacion": 1.7,
+  "monitoreo": 1.3
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_perfiles",
+   "segundos": 148.0,
+   "train": [
+    201912,
+    202001,
+    202002
+   ],
+   "inter": [
+    202003
+   ],
+   "variables": 879,
+   "sin_rotas": 0
+  }
+ ],
+ "filas": 148831,
+ "rotas": 0,
+ "K0": 4019,
+ "K": 5024,
+ "clientes": 148831,
+ "evaluado": 202002,
+ "vars_drift": 3,
+ "psi_mediana": 0.0019287320692855034,
+ "psi_puntaje": 0.2659314095604286,
+ "top_drift": "ccajas_transacciones, ccajas_extracciones, ccajas_depositos, ccajas_consultas, ctarjeta_visa_descuentos"
+}

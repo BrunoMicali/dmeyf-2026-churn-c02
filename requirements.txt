@@ -1,0 +1,6 @@
+# Versiones probadas (Python 3.12-3.14). LightGBM 4.7 y pandas 3 son las que usó la competencia 01.
+duckdb>=1.0
+lightgbm>=4.7
+pandas>=2.2
+numpy>=2.0
+pyarrow>=14.0

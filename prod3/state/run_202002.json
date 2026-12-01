@@ -1,0 +1,113 @@
+{
+ "mes": 202002,
+ "etapas": {
+  "leer": 7.8,
+  "calidad": 0.4,
+  "etiquetas": 18.8,
+  "variables": 8.7,
+  "modelos": 175.2,
+  "salida": 4.2,
+  "evaluacion": 0.8,
+  "monitoreo": 1.3
+ },
+ "alertas": [
+  "6 variables rotas o apagadas (se anulan): ccajeros_propios_descuentos, ctarjeta_master_descuentos, ctarjeta_visa_descuentos, mcajeros_propios_descuentos, mtarjeta_master_descuentos, mtarjeta_visa_descuentos",
+  "adaptaci\u00f3n: el retador con reentrenamiento se entren\u00f3 sin las 6 variables rotas del mes"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 61.8,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 862,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "perfiles",
+   "segundos": 41.3,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 879,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "balance",
+   "segundos": 44.2,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 874,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "baja3",
+   "segundos": 27.9,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 862,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "reentrena",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  }
+ ],
+ "filas": 146184,
+ "rotas": 6,
+ "K0": 5058,
+ "K": 5116,
+ "clientes": 146184,
+ "evaluado": 201912,
+ "vars_drift": 9,
+ "psi_mediana": 0.001326338822060371,
+ "psi_puntaje": 0.007510477071154376,
+ "top_drift": "cforex, mforex_sell, cforex_sell, Visa_mconsumosdolares, cpayroll_trx"
+}

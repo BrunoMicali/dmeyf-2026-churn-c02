@@ -1,0 +1,107 @@
+frames: ../prod2/state/frames
+eda: ../prod2/state/eda
+broken_json: ../prod2/state/broken.json
+out: ../exp_nube20
+business:
+  gain: 1072500
+  cost: 27500
+  k_range:
+  - 4000
+  - 15000
+  k0_mult: 1.5
+  prob_threshold: 0.025
+ladder_meseta:
+- 0.025
+- 0.045
+undersample: 0.1
+threads: 4
+rounds: 275
+params:
+  learning_rate: 0.01703
+  num_leaves: 29
+  min_data_in_leaf: 95
+  feature_fraction: 0.1702
+  bagging_fraction: 0.5914
+  bagging_freq: 1
+  lambda_l1: 0.0284
+  lambda_l2: 0.0053
+  max_bin: 63
+seeds:
+- 20260920
+- 20260921
+- 20260922
+- 20260923
+- 20260924
+- 20260925
+- 20260926
+- 20260927
+- 20260928
+- 20260929
+- 20260930
+- 20260931
+- 20260932
+- 20260933
+- 20260934
+- 20260935
+- 20260936
+- 20260937
+- 20260938
+- 20260939
+- 20260940
+- 20260941
+- 20260942
+- 20260943
+- 20260944
+- 20260945
+- 20260946
+- 20260947
+- 20260948
+- 20260949
+dev_folds:
+- 201911
+- 201912
+- 202001
+- 202002
+- 202003
+- 202004
+variants:
+  REF:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+  GAN:
+    n_train: 3
+    seeds: 20
+    members:
+    - base
+    - baja12
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8

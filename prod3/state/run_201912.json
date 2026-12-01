@@ -1,0 +1,110 @@
+{
+ "mes": 201912,
+ "etapas": {
+  "leer": 0.2,
+  "calidad": 0.3,
+  "etiquetas": 5.3,
+  "variables": 2.2,
+  "modelos": 182.8,
+  "salida": 0.1,
+  "evaluacion": 0.0,
+  "monitoreo": 1.0
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 45.7,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 862,
+   "sin_rotas": 0
+  },
+  {
+   "modelo": "perfiles",
+   "segundos": 46.2,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 879,
+   "sin_rotas": 0
+  },
+  {
+   "modelo": "balance",
+   "segundos": 39.8,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 874,
+   "sin_rotas": 0
+  },
+  {
+   "modelo": "baja3",
+   "segundos": 51.1,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 862,
+   "sin_rotas": 0
+  },
+  {
+   "modelo": "reentrena",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  }
+ ],
+ "filas": 139555,
+ "rotas": 0,
+ "K0": 5153,
+ "K": 4884,
+ "clientes": 139555,
+ "evaluado": null,
+ "vars_drift": 3,
+ "psi_mediana": 0.0005418757871466285,
+ "psi_puntaje": NaN,
+ "top_drift": "chomebanking_transacciones, mforex_sell, cpayroll_trx, mpayroll, Visa_mconsumosdolares"
+}

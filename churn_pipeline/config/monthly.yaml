@@ -1,0 +1,68 @@
+# ============================================================================
+# Perfil MENSUAL (Pipeline 2): mismo código, switches pensados para < 15 min.
+# Reutiliza hiperparámetros y features que dejó el perfil de experimentación.
+# ============================================================================
+run:
+  output_dir: runs_monthly
+  cache_dir: cache
+  use_cache: true
+  params_file: artifacts/best_params.yaml
+  use_saved_features: true      # usa las features elegidas por canaritos en exp
+  seed: 102191
+  mlflow: false
+
+data:
+  parquet_path: data/parquet
+  id_col: numero_de_cliente
+  month_col: foto_mes
+  target_col: clase_ternaria
+  months: null
+
+business:                     # valores de C01: CONFIRMAR en el reglamento
+  gain: 1072500
+  cost: 27500
+  k_range: [8000, 15000]
+
+quality:
+  schema_check:  {enabled: true, fail_on_duplicates: true}
+  nulls_report:  {enabled: true, jump_threshold: 0.10}
+  broken_vars:   {enabled: true, action: na}
+  constant_cols: {enabled: false}          # no cambiar el set de columnas entre meses
+  drift_psi:     {enabled: true, threshold: 0.25, current_months: 1, drop_drifted: false}
+
+features:
+  inflation: {enabled: true, method: rank, prefixes: [m, Visa_m, Master_m]}
+  ratios:
+    enabled: true
+    pairs: [[mtarjeta_visa_consumo, Visa_mlimitecompra], [mpayroll, mcuentas_saldo]]
+  lags:      {enabled: true, n: [1, 2, 3, 6]}
+  deltas:    {enabled: true, n: [1, 2, 3]}
+  rolling:   {enabled: true, windows: [3, 6], aggs: [mean, min, max]}
+  trend:     {enabled: true, window: 6}
+
+train:
+  target:        {enabled: true, positive_train: [BAJA+1, BAJA+2], positive_eval: [BAJA+2]}
+  split:         {enabled: true, require_history: true}   # los meses los completa el Pipeline 2
+  members:
+    enabled: true
+    list:
+      - {name: base,   positive: [BAJA+2],          intermediate: false}
+      - {name: baja12, positive: [BAJA+1, BAJA+2], intermediate: true}
+      - {name: baja1,  positive: [BAJA+1],          intermediate: true}
+  undersampling: {enabled: true, ratio: 0.1, seed: 1}
+  semillerio:    {enabled: true, n: 3, base_seed: 102191}
+  canaritos:     {enabled: false}
+  optuna:        {enabled: false}
+  evaluate:      {enabled: true, smooth: 0}
+  final:         {enabled: true, k: null}
+
+monitoring:
+  dir: monitoring               # history.parquet + predicciones guardadas
+  train_window: 12              # meses de la ventana móvil de entrenamiento
+  alerts:
+    max_secs: 720               # avisar si el ciclo pasa de 12 min (límite: 15)
+    max_drifted_vars: 5
+    alert_broken: true
+    max_ganancia_drop: 0.20     # caída vs media móvil de `window` meses
+    window: 6
+    min_eficiencia: 0.70        # ganancia real / ganancia óptima posible

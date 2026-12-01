@@ -1,0 +1,85 @@
+{
+ "mes": 202002,
+ "etapas": {
+  "leer": 7.9,
+  "calidad": 0.4,
+  "etiquetas": 18.2,
+  "variables": 8.1,
+  "modelos": 402.9,
+  "salida": 3.1,
+  "evaluacion": 1.2,
+  "monitoreo": 1.3
+ },
+ "alertas": [
+  "6 variables rotas o apagadas (se anulan): ccajeros_propios_descuentos, ctarjeta_master_descuentos, ctarjeta_visa_descuentos, mcajeros_propios_descuentos, mtarjeta_master_descuentos, mtarjeta_visa_descuentos",
+  "adaptaci\u00f3n: los modelos se reentrenaron sin las 6 variables rotas del mes"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 136.0,
+   "train": [
+    201910,
+    201911,
+    201912
+   ],
+   "inter": [
+    202001
+   ],
+   "variables": 832,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 133.6,
+   "train": [
+    201910,
+    201911,
+    201912
+   ],
+   "inter": [
+    202001
+   ],
+   "variables": 682,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 27.7,
+   "train": [
+    201910,
+    201911,
+    201912
+   ],
+   "inter": [
+    202001
+   ],
+   "variables": 138,
+   "sin_rotas": 6
+  },
+  {
+   "modelo": "retador_perfiles",
+   "segundos": 105.6,
+   "train": [
+    201910,
+    201911,
+    201912
+   ],
+   "inter": [
+    202001
+   ],
+   "variables": 849,
+   "sin_rotas": 6
+  }
+ ],
+ "filas": 146184,
+ "rotas": 6,
+ "K0": 5319,
+ "K": 6649,
+ "clientes": 146184,
+ "evaluado": 201912,
+ "vars_drift": 9,
+ "psi_mediana": 0.001326338822060371,
+ "psi_puntaje": 0.0047856930060163,
+ "top_drift": "cforex, mforex_sell, cforex_sell, Visa_mconsumosdolares, cpayroll_trx"
+}

@@ -1,0 +1,78 @@
+{
+ "mes": 201909,
+ "etapas": {
+  "leer": 0.2,
+  "calidad": 0.3,
+  "etiquetas": 4.8,
+  "variables": 2.1,
+  "modelos": 217.8,
+  "salida": 0.0,
+  "evaluacion": 0.2,
+  "monitoreo": 0.9
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "E0",
+   "segundos": 26.1,
+   "train": [
+    201905,
+    201906,
+    201907
+   ],
+   "inter": [
+    201908
+   ],
+   "variables": 144
+  },
+  {
+   "modelo": "E3",
+   "segundos": 74.8,
+   "train": [
+    201905,
+    201906,
+    201907
+   ],
+   "inter": [
+    201908
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "E6",
+   "segundos": 50.6,
+   "train": [
+    201905,
+    201906,
+    201907
+   ],
+   "inter": [
+    201908
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "H1",
+   "segundos": 66.3,
+   "train": [
+    201905,
+    201906,
+    201907
+   ],
+   "inter": [
+    201908
+   ],
+   "variables": 862
+  }
+ ],
+ "filas": 133419,
+ "rotas": 0,
+ "K0": 5278,
+ "K": 7917,
+ "clientes": 133419,
+ "evaluado": 201907,
+ "vars_drift": 0,
+ "psi_mediana": 0.0005304601067422317,
+ "psi_puntaje": 0.16945377610291645,
+ "top_drift": "mrentabilidad, ctransferencias_recibidas, mtransferencias_recibidas, Visa_mconsumosdolares, mactivos_margen"
+}

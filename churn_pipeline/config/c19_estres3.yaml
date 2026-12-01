@@ -1,0 +1,1347 @@
+# Estrés v3: arrastrar el valor de m-1 vs NA vs respaldo, y la rotura real de 202006 aplicada a 201909/201910
+frames: ../prod_val/state/frames
+eda: ../prod_val/state/eda
+broken_json: ../prod_val/state/broken.json
+out: ../exp19e2
+business:
+  gain: 1072500
+  cost: 27500
+  k_range:
+  - 4000
+  - 15000
+  k0_mult: 1.5
+  prob_threshold: 0.025
+ladder_meseta:
+- 0.025
+- 0.045
+undersample: 0.1
+threads: 2
+rounds: 275
+params:
+  learning_rate: 0.01703
+  num_leaves: 29
+  min_data_in_leaf: 95
+  feature_fraction: 0.1702
+  bagging_fraction: 0.5914
+  bagging_freq: 1
+  lambda_l1: 0.0284
+  lambda_l2: 0.0053
+  max_bin: 63
+seeds:
+- 20260920
+- 20260921
+- 20260922
+- 20260923
+- 20260924
+- 20260925
+- 20260926
+- 20260927
+- 20260928
+- 20260929
+dev_folds:
+- 201907
+- 201908
+- 201909
+- 201910
+variants:
+  ARR_azar15_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars:
+      - ccallcenter_transacciones
+      - ctrx_quarter
+      - cprestamos_personales
+      - ccheques_emitidos
+      - mpayroll2
+      - Visa_madelantodolares
+      - Visa_mpagado
+      - catm_trx_other
+      - mforex_sell
+      - ctarjeta_debito_transacciones
+      - mcuenta_debitos_automaticos
+      - mtarjeta_visa_consumo
+      - mpayroll
+      - cforex_sell
+      - Master_mfinanciacion_limite
+      meses:
+      - 201909
+    arrastrar:
+      vars:
+      - ccallcenter_transacciones
+      - ctrx_quarter
+      - cprestamos_personales
+      - ccheques_emitidos
+      - mpayroll2
+      - Visa_madelantodolares
+      - Visa_mpagado
+      - catm_trx_other
+      - mforex_sell
+      - ctarjeta_debito_transacciones
+      - mcuenta_debitos_automaticos
+      - mtarjeta_visa_consumo
+      - mpayroll
+      - cforex_sell
+      - Master_mfinanciacion_limite
+      meses:
+      - 201909
+  ARR_azar30_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars:
+      - Master_mpagosdolares
+      - mcomisiones
+      - ccheques_depositados_rechazados
+      - Master_mfinanciacion_limite
+      - Visa_status
+      - cplazo_fijo
+      - ctransferencias_emitidas
+      - mcajeros_propios_descuentos
+      - cpagodeservicios
+      - Visa_mconsumototal
+      - mprestamos_personales
+      - catm_trx_other
+      - Visa_madelantopesos
+      - ccheques_emitidos_rechazados
+      - Master_cadelantosefectivo
+      - cseguro_accidentes_personales
+      - mforex_sell
+      - Visa_mconsumospesos
+      - mextraccion_autoservicio
+      - mtransferencias_recibidas
+      - ccuenta_corriente
+      - internet
+      - catm_trx
+      - Visa_msaldopesos
+      - mcuenta_corriente
+      - mcuentas_saldo
+      - mactivos_margen
+      - mautoservicio
+      - ctarjeta_master
+      - ccomisiones_mantenimiento
+      meses:
+      - 201909
+    arrastrar:
+      vars:
+      - Master_mpagosdolares
+      - mcomisiones
+      - ccheques_depositados_rechazados
+      - Master_mfinanciacion_limite
+      - Visa_status
+      - cplazo_fijo
+      - ctransferencias_emitidas
+      - mcajeros_propios_descuentos
+      - cpagodeservicios
+      - Visa_mconsumototal
+      - mprestamos_personales
+      - catm_trx_other
+      - Visa_madelantopesos
+      - ccheques_emitidos_rechazados
+      - Master_cadelantosefectivo
+      - cseguro_accidentes_personales
+      - mforex_sell
+      - Visa_mconsumospesos
+      - mextraccion_autoservicio
+      - mtransferencias_recibidas
+      - ccuenta_corriente
+      - internet
+      - catm_trx
+      - Visa_msaldopesos
+      - mcuenta_corriente
+      - mcuentas_saldo
+      - mactivos_margen
+      - mautoservicio
+      - ctarjeta_master
+      - ccomisiones_mantenimiento
+      meses:
+      - 201909
+  ARR_imp15_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      meses:
+      - 201909
+    arrastrar:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      meses:
+      - 201909
+  ARR_imp30_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      meses:
+      - 201909
+    arrastrar:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      meses:
+      - 201909
+  ARR_imp50_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      - Master_cconsumos
+      - ccuenta_debitos_automaticos
+      - Master_mconsumospesos
+      - Master_mconsumototal
+      - ctarjeta_master
+      - mcaja_ahorro_dolares
+      - mactivos_margen
+      - ctransferencias_emitidas
+      - ctarjeta_visa
+      - mrentabilidad
+      - mtransferencias_emitidas
+      - Visa_mconsumosdolares
+      - cmobile_app_trx
+      - mrentabilidad_annual
+      - Visa_msaldototal
+      - Visa_msaldopesos
+      - cdescubierto_preacordado
+      - tmobile_app
+      - Visa_mfinanciacion_limite
+      - mtarjeta_master_consumo
+      meses:
+      - 201909
+    arrastrar:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      - Master_cconsumos
+      - ccuenta_debitos_automaticos
+      - Master_mconsumospesos
+      - Master_mconsumototal
+      - ctarjeta_master
+      - mcaja_ahorro_dolares
+      - mactivos_margen
+      - ctransferencias_emitidas
+      - ctarjeta_visa
+      - mrentabilidad
+      - mtransferencias_emitidas
+      - Visa_mconsumosdolares
+      - cmobile_app_trx
+      - mrentabilidad_annual
+      - Visa_msaldototal
+      - Visa_msaldopesos
+      - cdescubierto_preacordado
+      - tmobile_app
+      - Visa_mfinanciacion_limite
+      - mtarjeta_master_consumo
+      meses:
+      - 201909
+  CONG_jun20_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars: &id001
+      - active_quarter
+      - caja_sobre_saldo
+      - catm_trx
+      - catm_trx_other
+      - ccajas_consultas
+      - ccajas_depositos
+      - ccajas_extracciones
+      - ccajas_otras
+      - ccajas_transacciones
+      - ccajeros_propios_descuentos
+      - ccallcenter_transacciones
+      - ccheques_depositados
+      - ccheques_depositados_rechazados
+      - ccheques_emitidos
+      - ccheques_emitidos_rechazados
+      - ccomisiones_otras
+      - cextraccion_autoservicio
+      - chomebanking_transacciones
+      - cmobile_app_trx
+      - consumo_total_tc
+      - ctarjeta_debito_transacciones
+      - ctarjeta_master_descuentos
+      - ctarjeta_master_transacciones
+      - ctarjeta_visa_descuentos
+      - ctarjeta_visa_transacciones
+      - ctrx_quarter
+      - internet
+      - mactivos_margen
+      - matm
+      - matm_other
+      - mautoservicio
+      - mcajeros_propios_descuentos
+      - mcheques_depositados
+      - mcheques_depositados_rechazados
+      - mcheques_emitidos
+      - mcheques_emitidos_rechazados
+      - mcomisiones
+      - mcomisiones_otras
+      - mcuentas_saldo
+      - mextraccion_autoservicio
+      - mpasivos_margen
+      - mrentabilidad
+      - mrentabilidad_annual
+      - mtarjeta_master_consumo
+      - mtarjeta_master_descuentos
+      - mtarjeta_visa_consumo
+      - mtarjeta_visa_descuentos
+      - payroll_sobre_saldo
+      - rentab_por_producto
+      - tcallcenter
+      - thomebanking
+      - tmobile_app
+      - trx_total
+      meses:
+      - 201909
+  ARR_jun20_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars: *id001
+      meses:
+      - 201909
+    arrastrar:
+      vars: *id001
+      meses:
+      - 201909
+  ARRM_jun20_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    _modelos: ../exp19e2/modelos/DIVF_201909
+    romper:
+      vars: *id001
+      meses:
+      - 201909
+    arrastrar:
+      vars: &id002
+      - caja_sobre_saldo
+      - ccomisiones_otras
+      - mactivos_margen
+      - mcomisiones
+      - mcomisiones_otras
+      - mcuentas_saldo
+      - mpasivos_margen
+      - mrentabilidad
+      - mrentabilidad_annual
+      - payroll_sobre_saldo
+      - rentab_por_producto
+      meses:
+      - 201909
+  REL_jun20_201909:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    inter_fijo:
+    - 201908
+    romper:
+      vars: *id001
+      meses:
+      - 201909
+    drop: *id001
+  ARR_azar15_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars:
+      - ctarjeta_visa_descuentos
+      - mcheques_depositados_rechazados
+      - Visa_cadelantosefectivo
+      - mforex_buy
+      - Visa_mlimitecompra
+      - thomebanking
+      - mextraccion_autoservicio
+      - ccajas_otras
+      - mtarjeta_master_consumo
+      - Master_delinquency
+      - ccaja_seguridad
+      - cseguro_accidentes_personales
+      - Visa_cconsumos
+      - ccallcenter_transacciones
+      - Visa_status
+      meses:
+      - 201910
+    arrastrar:
+      vars:
+      - ctarjeta_visa_descuentos
+      - mcheques_depositados_rechazados
+      - Visa_cadelantosefectivo
+      - mforex_buy
+      - Visa_mlimitecompra
+      - thomebanking
+      - mextraccion_autoservicio
+      - ccajas_otras
+      - mtarjeta_master_consumo
+      - Master_delinquency
+      - ccaja_seguridad
+      - cseguro_accidentes_personales
+      - Visa_cconsumos
+      - ccallcenter_transacciones
+      - Visa_status
+      meses:
+      - 201910
+  ARR_azar30_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars:
+      - cplazo_fijo
+      - cseguro_accidentes_personales
+      - mpasivos_margen
+      - mprestamos_personales
+      - minversion2
+      - cforex_sell
+      - active_quarter
+      - Master_cconsumos
+      - mcaja_ahorro_dolares
+      - ctransferencias_recibidas
+      - ctarjeta_debito_transacciones
+      - tcuentas
+      - cproductos
+      - matm
+      - ccaja_seguridad
+      - ctransferencias_emitidas
+      - internet
+      - cseguro_vida
+      - mforex_buy
+      - mcomisiones_otras
+      - cforex_buy
+      - Master_madelantodolares
+      - mtarjeta_master_consumo
+      - Master_status
+      - cextraccion_autoservicio
+      - Master_cadelantosefectivo
+      - mpayroll
+      - mcuenta_debitos_automaticos
+      - cinversion2
+      - Visa_mfinanciacion_limite
+      meses:
+      - 201910
+    arrastrar:
+      vars:
+      - cplazo_fijo
+      - cseguro_accidentes_personales
+      - mpasivos_margen
+      - mprestamos_personales
+      - minversion2
+      - cforex_sell
+      - active_quarter
+      - Master_cconsumos
+      - mcaja_ahorro_dolares
+      - ctransferencias_recibidas
+      - ctarjeta_debito_transacciones
+      - tcuentas
+      - cproductos
+      - matm
+      - ccaja_seguridad
+      - ctransferencias_emitidas
+      - internet
+      - cseguro_vida
+      - mforex_buy
+      - mcomisiones_otras
+      - cforex_buy
+      - Master_madelantodolares
+      - mtarjeta_master_consumo
+      - Master_status
+      - cextraccion_autoservicio
+      - Master_cadelantosefectivo
+      - mpayroll
+      - mcuenta_debitos_automaticos
+      - cinversion2
+      - Visa_mfinanciacion_limite
+      meses:
+      - 201910
+  ARR_imp15_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      meses:
+      - 201910
+    arrastrar:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      meses:
+      - 201910
+  ARR_imp30_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      meses:
+      - 201910
+    arrastrar:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      meses:
+      - 201910
+  ARR_imp50_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      - Master_cconsumos
+      - ccuenta_debitos_automaticos
+      - Master_mconsumospesos
+      - Master_mconsumototal
+      - ctarjeta_master
+      - mcaja_ahorro_dolares
+      - mactivos_margen
+      - ctransferencias_emitidas
+      - ctarjeta_visa
+      - mrentabilidad
+      - mtransferencias_emitidas
+      - Visa_mconsumosdolares
+      - cmobile_app_trx
+      - mrentabilidad_annual
+      - Visa_msaldototal
+      - Visa_msaldopesos
+      - cdescubierto_preacordado
+      - tmobile_app
+      - Visa_mfinanciacion_limite
+      - mtarjeta_master_consumo
+      meses:
+      - 201910
+    arrastrar:
+      vars:
+      - mcaja_ahorro
+      - ctrx_quarter
+      - mpasivos_margen
+      - ctarjeta_visa_transacciones
+      - mtarjeta_visa_consumo
+      - mcuentas_saldo
+      - Visa_mpagospesos
+      - ctarjeta_debito_transacciones
+      - mautoservicio
+      - ccomisiones_otras
+      - Visa_cconsumos
+      - Visa_mconsumospesos
+      - Visa_mconsumototal
+      - mcuenta_corriente
+      - Master_mpagospesos
+      - mextraccion_autoservicio
+      - cextraccion_autoservicio
+      - mpayroll
+      - cpayroll_trx
+      - cproductos
+      - mttarjeta_visa_debitos_automaticos
+      - chomebanking_transacciones
+      - ctarjeta_visa_debitos_automaticos
+      - catm_trx
+      - matm
+      - internet
+      - thomebanking
+      - cpagomiscuentas
+      - mpagomiscuentas
+      - mcuenta_debitos_automaticos
+      - Master_cconsumos
+      - ccuenta_debitos_automaticos
+      - Master_mconsumospesos
+      - Master_mconsumototal
+      - ctarjeta_master
+      - mcaja_ahorro_dolares
+      - mactivos_margen
+      - ctransferencias_emitidas
+      - ctarjeta_visa
+      - mrentabilidad
+      - mtransferencias_emitidas
+      - Visa_mconsumosdolares
+      - cmobile_app_trx
+      - mrentabilidad_annual
+      - Visa_msaldototal
+      - Visa_msaldopesos
+      - cdescubierto_preacordado
+      - tmobile_app
+      - Visa_mfinanciacion_limite
+      - mtarjeta_master_consumo
+      meses:
+      - 201910
+  CONG_jun20_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars: *id001
+      meses:
+      - 201910
+  ARR_jun20_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars: *id001
+      meses:
+      - 201910
+    arrastrar:
+      vars: *id001
+      meses:
+      - 201910
+  ARRM_jun20_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    _modelos: ../exp19e2/modelos/DIVF_201910
+    romper:
+      vars: *id001
+      meses:
+      - 201910
+    arrastrar:
+      vars: *id002
+      meses:
+      - 201910
+  REL_jun20_201910:
+    n_train: 3
+    seeds: 5
+    members:
+    - base
+    - baja12
+    - baja1
+    lags:
+    - 1
+    - 2
+    dominio: false
+    hist6:
+      n: 6
+      vars: 30
+    fechas: true
+    params:
+      num_leaves: 127
+      learning_rate: 0.03
+      min_data_in_leaf: 300
+      feature_fraction: 0.5
+      bagging_fraction: 0.8
+    train_fijo:
+    - 201903
+    - 201904
+    - 201905
+    - 201906
+    - 201907
+    - 201908
+    inter_fijo:
+    - 201909
+    romper:
+      vars: *id001
+      meses:
+      - 201910
+    drop: *id001

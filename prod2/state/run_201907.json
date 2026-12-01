@@ -1,0 +1,58 @@
+{
+ "mes": 201907,
+ "etapas": {
+  "leer": 0.1,
+  "calidad": 0.3,
+  "etiquetas": 4.4,
+  "variables": 2.1,
+  "modelos": 0.0,
+  "salida": 0.0,
+  "evaluacion": 0.0,
+  "monitoreo": 1.0
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_perfiles",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  }
+ ],
+ "filas": 129853,
+ "rotas": 0,
+ "K0": 4217,
+ "K": 5271,
+ "clientes": 129853,
+ "evaluado": null,
+ "vars_drift": 4,
+ "psi_mediana": 0.0004478652364074873,
+ "psi_puntaje": NaN,
+ "top_drift": "chomebanking_transacciones, cpagodeservicios, mpagodeservicios, Master_mlimitecompra, Master_mfinanciacion_limite"
+}

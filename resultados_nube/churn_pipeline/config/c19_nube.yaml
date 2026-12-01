@@ -1,0 +1,50 @@
+# Etapa 1 en la nube: variables nuevas sobre divf (folds 2019, 10 semillas). Se compara contra DIVF corrido en el
+# mismo entorno: python scripts/exp_puntaje.py ../exp_nube DIVF_CIERRE,DIVF_R6,DIVF_CR,DIVF_EXP ../prod_val/state/frames DIVF
+frames: ../prod_val/state/frames
+eda: ../prod_val/state/eda
+broken_json: ../prod_val/state/broken.json
+out: ../exp_nube
+business: {gain: 1072500, cost: 27500, k_range: [4000, 15000], k0_mult: 1.5, prob_threshold: 0.025}
+ladder_meseta: [0.025, 0.045]
+undersample: 0.1
+threads: 4
+rounds: 275
+params: {learning_rate: 0.01703, num_leaves: 29, min_data_in_leaf: 95, feature_fraction: 0.1702,
+         bagging_fraction: 0.5914, bagging_freq: 1, lambda_l1: 0.0284, lambda_l2: 0.0053, max_bin: 63}
+seeds: [20260920, 20260921, 20260922, 20260923, 20260924, 20260925, 20260926, 20260927, 20260928, 20260929,
+        20260930, 20260931, 20260932, 20260933, 20260934, 20260935, 20260936, 20260937, 20260938, 20260939,
+        20260940, 20260941, 20260942, 20260943, 20260944, 20260945, 20260946, 20260947, 20260948, 20260949]
+dev_folds: [201907, 201908, 201909, 201910]
+divf: &divf {n_train: 3, seeds: 20, members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, fechas: true,
+             params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}}
+variants:
+  DIVF:        *divf
+  DIVF3:       {<<: *divf, members: [base, baja12, baja1]}   # referencia: ensamble anterior con el miembro BAJA+1 (2019: −10 a −15 M/mes)
+  DIVF_CIERRE: {<<: *divf, cierres: true}                 # fultimo_cierre relativo a la moda del mes + "sin resumen"
+  DIVF_R6:     {<<: *divf, ratios6: true}                 # valor / media de 6 meses de las 30 variables clave
+  DIVF_CR:     {<<: *divf, cierres: true, ratios6: true}
+  DIVF_EXP:    {<<: *divf, n_train: 12}                   # ventana creciente: todos los meses desde 201903
+  DIVF_FIJO:   {<<: *divf, train_fijo: [201903, 201904, 201905], inter_fijo: [201906]}   # congelado: entrenado una vez, sin actualizar (1-4 meses después)
+  # BAJA+1 descartadas como negativos del miembro base (se confunden con BAJA+2; idea de Emanuel)
+  # normalización mensual de montos (contra el drift): escala = x / mediana |x|≠0 del mes; z = (x - mediana) / IQR
+  NORM_ESC:    {<<: *divf, norm_mes: {tipo: escala}}
+  NORM_Z:      {<<: *divf, norm_mes: {tipo: z}}
+  FIJO_ESC:    {<<: *divf, train_fijo: [201903, 201904, 201905], inter_fijo: [201906], norm_mes: {tipo: escala}}   # donde más pesa el drift: modelo congelado
+  FIJO_Z:      {<<: *divf, train_fijo: [201903, 201904, 201905], inter_fijo: [201906], norm_mes: {tipo: z}}
+  # historia del puntaje (S0 fuera de muestra desde 201903): lags 1-3, deltas, media, máximo y meses en el 5 % de mayor
+  # riesgo. Al comienzo de la historia quedan en NA (faltantes), así corren los 4 folds de 2019.
+  HIST_SC:     {<<: *divf, score_lag: {dirs: [../exp19/S0, ../exp20/S0], lags: [1, 2, 3], agregados: true, faltantes: true}}
+  B1X_TODAS:   {<<: *divf, b1_descartar: todas}
+  B1X_INACT:   {<<: *divf, b1_descartar: inactivas}       # ctrx_quarter <= 20 y saldo <= 1000 (~48 % de las BAJA+1)
+  B1X_CONF:    {<<: *divf, b1_descartar: {confusas: 0.02, s0_dir: [../exp19/S0, ../exp20/S0]}}   # top 2 % fuera de muestra (~57 %)
+  B3M:         {<<: *divf, baja3: {n_train: 3}}            # miembro BAJA+3 (ganó +1,7 M/mes, 4/4 con H1; se revisa sobre divf sin baja1)
+  TIMING:      {<<: *divf, members: [base, baja12, timing]} # guarda P(BAJA+2 | baja) para combinar fuera de línea (scripts/combinaciones_offline.py)
+  BFX:         {<<: *divf, sin_bajas_falsas: true}         # bajas que reaparecen en la base hasta T (conocido al predecir) fuera del entrenamiento
+  B3X:         {<<: *divf, b3_descartar: true}            # CONTINUA que se van al 3.er mes (BAJA+3) fuera de los negativos
+  # correcciones de calidad de datos (exp19/calidad_variables.md); `romper` = NA en esos meses (frames, lags e historia)
+  CAL_TRF:     {<<: *divf, romper: {vars: [ctransferencias_recibidas, mtransferencias_recibidas, transf_neto], meses: [201901, 201902, 201903, 201904, 201905]}}   # no existían: 0 → NA
+  CAL_HB:      {<<: *divf, rank_vars: [chomebanking_transacciones]}   # 3 cambios de escala: percentil dentro del mes
+  CAL_MFL:     {<<: *divf, romper: {vars: [Visa_mfinanciacion_limite, Master_mfinanciacion_limite], meses: [201904]}}   # error de escala en la cola
+  CAL_INTERP:  {<<: *divf, interpolar: true}   # meses de entrenamiento con rotas: promedio de m-1 y m+1 del cliente
+  CAL_SINRENT: {<<: *divf, drop: [mrentabilidad, mrentabilidad_annual, mcomisiones, mcomisiones_otras, ccomisiones_otras, mactivos_margen, mpasivos_margen, rentab_por_producto]}   # grupo que se rompe 3 veces en 18 meses
+  _PRUEBA:     {<<: *divf, cierres: true, ratios6: true, seeds: 1, members: [base]}

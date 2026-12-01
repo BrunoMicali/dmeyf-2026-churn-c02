@@ -1,0 +1,77 @@
+mes,var,null,cero,cero_prev,media,media_prev,nuniq,ratio,tipo
+201904,ctarjeta_visa_debitos_automaticos,0.0,1.0,0.332,0.0,2.4672131538391113,1,0.0,todo en cero
+201904,mttarjeta_visa_debitos_automaticos,0.0,1.0,0.332,0.0,3739.945068359375,1,0.0,todo en cero
+201905,ccomisiones_otras,0.0,1.0,0.027,0.0,9.687897682189941,1,0.0,todo en cero
+201905,mactivos_margen,0.0,1.0,0.04,0.0,-48.989830017089844,1,-0.0,todo en cero
+201905,mcomisiones,0.0,1.0,0.027,0.0,881.6084594726562,1,0.0,todo en cero
+201905,mcomisiones_otras,0.0,1.0,0.027,0.0,887.3324584960938,1,0.0,todo en cero
+201905,mpasivos_margen,0.0,1.0,0.012,0.0,2094.72216796875,1,0.0,todo en cero
+201905,mrentabilidad,0.0,1.0,0.002,0.0,3281.259765625,1,0.0,todo en cero
+201905,mrentabilidad_annual,0.0,1.0,0.002,0.0,27861.423828125,1,0.0,todo en cero
+201910,ccajeros_propios_descuentos,0.0,1.0,0.959,0.0,0.09396712481975555,1,0.0,constante
+201910,ccomisiones_otras,0.0,1.0,0.028,0.0,9.851322174072266,1,0.0,todo en cero
+201910,chomebanking_transacciones,0.0,1.0,0.444,0.0,3.318505048751831,1,0.0,todo en cero
+201910,ctarjeta_master_descuentos,0.0,1.0,0.979,0.0,0.029891861602663994,1,0.0,constante
+201910,ctarjeta_visa_descuentos,0.0,1.0,0.924,0.0,0.12013659626245499,1,0.0,todo en cero
+201910,mactivos_margen,0.0,1.0,0.044,0.0,-545.8056640625,1,-0.0,todo en cero
+201910,mcajeros_propios_descuentos,0.0,1.0,0.965,0.0,18.126874923706055,1,0.0,constante
+201910,mcomisiones,0.0,1.0,0.028,0.0,1131.5638427734375,1,0.0,todo en cero
+201910,mcomisiones_otras,0.0,1.0,0.028,0.0,1139.21240234375,1,0.0,todo en cero
+201910,mpasivos_margen,0.0,1.0,0.011,0.0,2181.779541015625,1,0.0,todo en cero
+201910,mrentabilidad,0.0,1.0,0.003,0.0,3050.68408203125,1,0.0,todo en cero
+201910,mrentabilidad_annual,0.0,1.0,0.002,0.0,34848.7578125,1,0.0,todo en cero
+201910,mtarjeta_master_descuentos,0.0,1.0,0.981,0.0,11.850203514099121,1,0.0,constante
+201910,mtarjeta_visa_descuentos,0.0,1.0,0.929,0.0,39.31069564819336,1,0.0,todo en cero
+202002,ccajeros_propios_descuentos,0.0,1.0,0.957,0.0,0.09834253042936325,1,0.0,constante
+202002,ctarjeta_master_descuentos,0.0,1.0,0.963,0.0,0.06415391713380814,1,0.0,constante
+202002,ctarjeta_visa_descuentos,0.0,1.0,0.875,0.0,0.21711869537830353,1,0.0,todo en cero
+202002,mcajeros_propios_descuentos,0.0,1.0,0.96,0.0,27.593175888061523,1,0.0,constante
+202002,mtarjeta_master_descuentos,0.0,1.0,0.973,0.0,16.5421085357666,1,0.0,constante
+202002,mtarjeta_visa_descuentos,0.0,1.0,0.883,0.0,44.23003005981445,1,0.0,todo en cero
+202006,active_quarter,0.0,1.0,0.017,0.0,0.983007550239563,1,0.0,todo en cero
+202006,catm_trx,0.0,1.0,0.645,0.0,1.50108802318573,1,0.0,todo en cero
+202006,catm_trx_other,0.0,1.0,0.821,0.0,0.5533283948898315,1,0.0,todo en cero
+202006,ccajas_consultas,0.0,1.0,0.961,0.0,0.05701185390353203,1,0.0,constante
+202006,ccajas_depositos,0.0,1.0,0.989,0.0,0.01346935797482729,1,0.0,constante
+202006,ccajas_extracciones,0.0,1.0,0.931,0.0,0.0801706314086914,1,0.0,todo en cero
+202006,ccajas_otras,0.0,1.0,0.992,0.0,0.01818097196519375,1,0.0,constante
+202006,ccajas_transacciones,0.0,1.0,0.913,0.0,0.08731790632009506,1,0.0,todo en cero
+202006,ccajeros_propios_descuentos,0.0,1.0,0.978,0.0,0.04260416328907013,1,0.0,constante
+202006,ccallcenter_transacciones,0.0,1.0,0.883,0.0,0.5093400478363037,1,0.0,todo en cero
+202006,ccheques_depositados,0.0,1.0,0.959,0.0,0.1252755969762802,1,0.0,constante
+202006,ccheques_depositados_rechazados,0.0,1.0,0.994,0.0,0.008131451904773712,1,0.0,constante
+202006,ccheques_emitidos,0.0,1.0,0.968,0.0,0.1460290104150772,1,0.0,constante
+202006,ccheques_emitidos_rechazados,0.0,1.0,0.996,0.0,0.011905474588274956,1,0.0,constante
+202006,ccomisiones_otras,0.0,1.0,0.035,0.0,8.803375244140625,1,0.0,todo en cero
+202006,cextraccion_autoservicio,0.0,1.0,0.557,0.0,2.0544164180755615,1,0.0,todo en cero
+202006,chomebanking_transacciones,0.0,1.0,0.187,0.0,59.947139739990234,1,0.0,todo en cero
+202006,cmobile_app_trx,0.0,1.0,0.402,0.0,36.71921920776367,1,0.0,todo en cero
+202006,ctarjeta_debito_transacciones,0.0,1.0,0.378,0.0,5.075418949127197,1,0.0,todo en cero
+202006,ctarjeta_master_descuentos,0.0,1.0,0.987,0.0,0.021340003237128258,1,0.0,constante
+202006,ctarjeta_master_transacciones,0.0,1.0,0.658,0.0,1.8916422128677368,1,0.0,todo en cero
+202006,ctarjeta_visa_descuentos,0.0,1.0,0.953,0.0,0.07170569896697998,1,0.0,constante
+202006,ctarjeta_visa_transacciones,0.0,1.0,0.161,0.0,11.409195899963379,1,0.0,todo en cero
+202006,internet,0.0,1.0,0.092,0.0,0.9081873893737793,1,0.0,todo en cero
+202006,mactivos_margen,0.0,1.0,0.053,0.0,-432.3021545410156,1,-0.0,todo en cero
+202006,matm,0.0,1.0,0.645,0.0,10523.6044921875,1,0.0,todo en cero
+202006,matm_other,0.0,1.0,0.821,0.0,2332.41748046875,1,0.0,todo en cero
+202006,mautoservicio,0.0,1.0,0.378,0.0,9835.181640625,1,0.0,todo en cero
+202006,mcajeros_propios_descuentos,0.0,1.0,0.978,0.0,14.803056716918945,1,0.0,constante
+202006,mcheques_depositados,0.0,1.0,0.959,0.0,5213.66796875,1,0.0,constante
+202006,mcheques_depositados_rechazados,0.0,1.0,0.994,0.0,357.8077392578125,1,0.0,constante
+202006,mcheques_emitidos,0.0,1.0,0.968,0.0,4725.6328125,1,0.0,constante
+202006,mcheques_emitidos_rechazados,0.0,1.0,0.996,0.0,413.7264099121094,1,0.0,constante
+202006,mcomisiones,0.0,1.0,0.035,0.0,971.7112426757812,1,0.0,todo en cero
+202006,mcomisiones_otras,0.0,1.0,0.035,0.0,976.6404418945312,1,0.0,todo en cero
+202006,mcuentas_saldo,0.0,1.0,0.008,0.0,178237.34375,1,0.0,todo en cero
+202006,mextraccion_autoservicio,0.0,1.0,0.557,0.0,12539.5703125,1,0.0,todo en cero
+202006,mpasivos_margen,0.0,1.0,0.018,0.0,1343.546875,1,0.0,todo en cero
+202006,mrentabilidad,0.0,1.0,0.003,0.0,2005.4976806640625,1,0.0,todo en cero
+202006,mrentabilidad_annual,0.0,1.0,0.003,0.0,30826.298828125,1,0.0,todo en cero
+202006,mtarjeta_master_consumo,0.0,1.0,0.658,0.0,4085.927734375,1,0.0,todo en cero
+202006,mtarjeta_master_descuentos,0.0,1.0,0.988,0.0,6.1733269691467285,1,0.0,constante
+202006,mtarjeta_visa_consumo,0.0,1.0,0.161,0.0,20853.30859375,1,0.0,todo en cero
+202006,mtarjeta_visa_descuentos,0.0,1.0,0.954,0.0,31.907196044921875,1,0.0,constante
+202006,tcallcenter,0.0,1.0,0.883,0.0,0.1173444613814354,1,0.0,todo en cero
+202006,thomebanking,0.0,1.0,0.261,0.0,0.7394092082977295,1,0.0,todo en cero
+202006,tmobile_app,0.0,1.0,0.405,0.0,0.5954605937004089,1,0.0,todo en cero

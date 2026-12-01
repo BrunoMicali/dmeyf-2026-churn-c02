@@ -1,0 +1,110 @@
+# ESCALERA DE EXPERIMENTOS ADITIVOS (folds pospandemia, mismas semillas, hiperparámetros de C01 hasta el paso de Optuna)
+# Backtest con origen móvil + holdout (DMEyF C02). Rutas relativas a la carpeta churn_pipeline/.
+parquet: ../data/parquet_c02       # salida de: python -m churn.ingest <csv.gz> ../data/parquet_c02
+quality: ../quality_c02            # salida de: scripts/profile_months.py (usa broken_vars.csv)
+frames:  ../frames_c02b            # frames con variables rotas y apagadas anuladas
+out:     ../ladder_c02
+
+business:                          # valores de C01: CONFIRMAR en el reglamento de C02
+  gain: 1072500
+  cost: 27500
+  k_range: [8000, 15000]
+  k_fixed: 11000
+  k0_mult: 1.5                     # regla de C01: K = 1,5 x K0
+  prob_threshold: 0.025            # equilibrio = cost / (gain + cost)
+  meseta: [9500, 12500, 250]       # ganancia media para K en este rango
+
+undersample: 0.1                   # fracción conservada de los negativos de cada miembro
+threads: 2
+rounds: 275
+params:                            # hiperparámetros de E en C01 (folds de 1-2 meses: re-optimizar)
+  learning_rate: 0.01703
+  num_leaves: 29
+  min_data_in_leaf: 95
+  feature_fraction: 0.1702
+  bagging_fraction: 0.5914
+  bagging_freq: 1
+  lambda_l1: 0.0284
+  lambda_l2: 0.0053
+  max_bin: 63
+seeds: [20260920, 20260921, 20260922, 20260923, 20260924, 20260925, 20260926, 20260927, 20260928, 20260929, 20260930, 20260931, 20260932, 20260933, 20260934, 20260935, 20260936, 20260937, 20260938, 20260939, 20260940, 20260941, 20260942, 20260943, 20260944, 20260945, 20260946, 20260947, 20260948, 20260949, 20260950, 20260951, 20260952, 20260953, 20260954, 20260955, 20260956, 20260957, 20260958, 20260959, 20260960, 20260961, 20260962, 20260963, 20260964, 20260965, 20260966, 20260967, 20260968, 20260969]   # 50 semillas; las primeras 10 son las de siempre
+
+dev_folds: [202010, 202011, 202012, 202101, 202102, 202103, 202104, 202105]
+holdout: 202106                    # no se toca durante la escalera
+macro: ../data/macro/macro_mensual.csv
+eda: ../eda_c02
+ladder_meseta: [8000, 12000]
+min_wins: 6
+min_delta: 3.0                     # M; el control con otras semillas dio +1,5 M
+
+variants:
+  E0: {n_train: 3, seeds: 3, members: [base], lags: [], dominio: false}
+  E1: {n_train: 3, seeds: 3, members: [base], lags: [], dominio: true}
+  E0r: {n_train: 3, seeds: 3, seed_offset: 3, members: [base], lags: [], dominio: false}   # réplica de E0 con otras semillas: mide el ruido
+  E2: {n_train: 3, seeds: 3, members: [base], lags: [1], dominio: false}
+  E3: {n_train: 3, seeds: 3, members: [base], lags: [1, 2], dominio: false}
+  E4: {n_train: 3, seeds: 3, members: [base], lags: [1, 2], dominio: false, rank: true}
+  E6: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false}
+  Q1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, frames: ../frames_c02raw}
+  D1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, drift_psi: 0.25}
+  C1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, flags: true}
+  C2: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, sin_bajas_falsas: true}
+  M1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, monto: ipc}
+  M2: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, monto: ccl}
+  S1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, score_lag: {dirs: [../ladder_c02/E6], lags: [1, 2]}}
+  K1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, canaritos: {n: 50, q: 0.9, seeds: 1}}
+  K2: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, canaritos: {n: 50, q: 0.5, seeds: 1}}
+  E6s3: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, seed_offset: 3}
+  E6s6: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, seed_offset: 6}
+  V1a: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, imp_top: 150}
+  V1b: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, imp_top: 300}
+  V1c: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, imp_top: 450}
+  V2: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, lag_top: 50}
+  V3: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, drop: [Visa_mconsumototal, Master_mconsumototal, catm_trx_other, Master_msaldopesos, Visa_msaldopesos, ctarjeta_master_transacciones, catm_trx, cextraccion_autoservicio, cpagomiscuentas, ctransferencias_emitidas, ccuenta_debitos_automaticos, mautoservicio, ctarjeta_visa_debitos_automaticos]}
+  V4: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, drop: [Master_mpagosdolares, Master_mpagado, tcallcenter, ccallcenter_transacciones, cseguro_accidentes_personales, mtarjeta_visa_descuentos, ccheques_depositados, mcheques_depositados, ccajeros_propios_descuentos, mpagodeservicios, cpagodeservicios, ccajas_depositos, Master_msaldodolares, cinversion1, mcajeros_propios_descuentos, minversion1_pesos, minversion2, cinversion2, ctarjeta_master_descuentos, cliente_edad, mcheques_emitidos, ccheques_emitidos, mforex_buy, cforex_buy, cseguro_auto, tcuentas, mprestamos_hipotecarios, cprestamos_hipotecarios, ccajas_otras, mtarjeta_master_descuentos, ccheques_emitidos_rechazados, mcheques_emitidos_rechazados, ccajas_consultas, mcaja_ahorro_adicional, minversion1_dolares, ccaja_ahorro, Master_cadelantosefectivo, Master_madelantopesos, mplazo_fijo_pesos, ccheques_depositados_rechazados, mcheques_depositados_rechazados, cliente_vip, ccuenta_corriente, cpayroll2_trx, mpayroll2, cprestamos_prendarios, mprestamos_prendarios, Visa_cadelantosefectivo, Visa_madelantopesos, mcuenta_corriente_adicional, Master_madelantodolares, Visa_madelantodolares]}
+  H1: {n_train: 3, seeds: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}}
+  E6_50: {n_train: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, seeds: 50}
+  H1_50: {n_train: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, seeds: 50, hist6: {n: 6, vars: 30}}
+  S1_50: {n_train: 3, members: [base, baja12, baja1], lags: [1, 2], dominio: false, seeds: 50, score_lag: {dirs: [../ladder_c02/E6], lags: [1, 2]}}
+  E7: {n_train: 3, seeds: 3, members: [baja12, timing], lags: [1, 2], dominio: false}
+
+ladder:
+  - {name: E0, parent: null, desc: "línea de base: variables crudas del mes, 3 meses, sólo BAJA+2, 10 % de CONTINUA"}
+  - {name: E0r, parent: E0, control: true, desc: "control: E0 con otras 3 semillas (ruido)"}
+  - {name: E1, parent: E0, desc: "+ 12 variables de dominio"}
+  - {name: E2, parent: E0, desc: "+ lag 1 y delta 1"}
+  - {name: E3, parent: E2, desc: "+ lag 2 y delta 2"}
+  - {name: E4, parent: E3, desc: "+ montos en percentil dentro del mes"}
+  - {name: E5, parent: E3, dir: E7, score: [baja12], desc: "objetivo ampliado: BAJA+1 o BAJA+2, con el mes intermedio (sólo BAJA+1)"}
+  - {name: E6, parent: E3, desc: "+ ensamble de rangos: base + baja12 + baja1"}
+  - {name: E7, parent: E3, combine: producto, desc: "+ modelo de 'cuándo' (BAJA+2 vs BAJA+1 entre bajas): P(baja12) x P(BAJA+2 | baja)"}
+  - {name: Q1, parent: E6, desc: "calidad (ablación): datos SIN anular variables rotas ni apagadas. Si gana, la limpieza no sirve"}
+  - {name: D1, parent: E6, desc: "drift: se descartan variables con PSI > 0,25 entre entrenamiento y mes a predecir"}
+  - {name: C1, parent: E6, desc: "consistencia: + banderas de inconsistencia (tarjeta sin tarjeta, saldo > 2x límite, caja sin saldo...)"}
+  - {name: C2, parent: E6, desc: "consistencia: se sacan del entrenamiento las bajas falsas (clientes que vuelven, vistos hasta T)"}
+  - {name: M1, parent: E6, desc: "montos en pesos constantes de 202108 (IPC) antes de lags y deltas"}
+  - {name: M2, parent: E6, desc: "montos en dólares CCL antes de lags y deltas"}
+  - {name: S1, parent: E6, desc: "+ puntaje fuera de muestra del cliente en m-1 y m-2 (y su diferencia)"}
+  - {name: K1, parent: E6, desc: "canaritos: se quedan las variables con importancia > percentil 90 de 50 columnas de ruido"}
+  - {name: K2, parent: E6, desc: "canaritos más suaves: importancia > mediana de los canaritos"}
+  - {name: SEM6, parent: E6, dir: E6, dirs: [E6, E6s3], desc: "semillerío: 6 semillas (E6 + otras 3) promediando puntajes"}
+  - {name: V1a, parent: E6, desc: "selección: 150 columnas más importantes (gain, sólo meses de entrenamiento, 2 semillas)"}
+  - {name: V1b, parent: E6, desc: "selección: 300 columnas más importantes"}
+  - {name: V1c, parent: E6, desc: "selección: 450 columnas más importantes"}
+  - {name: V2, parent: E6, desc: "lags y deltas sólo para las 50 variables más importantes"}
+  - {name: V3, parent: E6, desc: "sin 13 variables redundantes (|Spearman| >= 0,9 con otra)"}
+  - {name: V4, parent: E6, desc: "sin 52 variables sin señal univariada (|AUC - 0,5| < 0,02)"}
+  - {name: R1, parent: E6, desc: "especialista de margen: reordena los puestos 5.000-20.000 de E6 (entrenado sólo con la banda)"}
+  - {name: R1b, parent: E6, desc: "como R1, pero la banda se ordena por promedio de rangos E6 + especialista"}
+  - {name: R2, parent: E6, desc: "como R1 + forma de la serie de 6 meses de 30 variables clave"}
+  - {name: R2b, parent: E6, desc: "como R2, promedio de rangos E6 + especialista"}
+  - {name: H1, parent: E6, desc: "+ forma de la serie de 6 meses (media, desvío, pendiente, último-máx, meses en cero) de 30 variables clave"}
+  # ---- con 50 semillas (decisión más precisa; ver test pareado al final de escalera.md)
+  - {name: E6_50, parent: E6, desc: "E6 con 50 semillas (control: debería empatar con E6)"}
+  - {name: E5_50, parent: E6_50, dir: E6_50, score: [baja12], desc: "objetivo ampliado sólo (miembro baja12 de E6_50)"}
+  - {name: H1_50, parent: E6_50, desc: "+ forma de la serie de 6 meses, 50 semillas"}
+  - {name: S1_50, parent: E6_50, desc: "+ puntaje del mes anterior, 50 semillas"}
+  - {name: R1_50b, parent: E6_50, dir: R1_50b, desc: "especialista de margen sin historia (promedio de rangos), 50 semillas"}
+  - {name: R2_50b, parent: E6_50, dir: R2_50b, desc: "especialista de margen con 6 meses de historia (promedio de rangos), 50 semillas"}
+  - {name: R2H_50b, parent: H1_50, dir: R2H_50b, desc: "H1 + especialista de margen con historia (promedio de rangos), 50 semillas"}
+  - {name: R2S_50b, parent: R2_50b, dir: R2S_50b, desc: "S1 (puntaje del mes anterior) + especialista de margen con historia, 50 semillas; se compara contra R2b"}

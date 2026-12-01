@@ -1,0 +1,52 @@
+{
+ "mes": 201910,
+ "etapas": {
+  "leer": 0.1,
+  "calidad": 0.2,
+  "etiquetas": 4.7,
+  "variables": 1.8,
+  "modelos": 0.0,
+  "salida": 0.0,
+  "evaluacion": 0.2,
+  "monitoreo": 0.9
+ },
+ "alertas": [
+  "14 variables rotas o apagadas (se anulan): ccajeros_propios_descuentos, ccomisiones_otras, chomebanking_transacciones, ctarjeta_master_descuentos, ctarjeta_visa_descuentos, mactivos_margen, mcajeros_propios_descuentos, mcomisiones, mcomisiones_otras, mpasivos_margen"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  }
+ ],
+ "filas": 135633,
+ "rotas": 14,
+ "K0": 4797,
+ "K": 7196,
+ "clientes": 135633,
+ "evaluado": 201908,
+ "vars_drift": 14,
+ "psi_mediana": 0.0009880605781360568,
+ "psi_puntaje": 0.06799924642338456,
+ "top_drift": "Visa_mconsumosdolares, cforex_sell, cforex, Master_mconsumospesos, Master_mconsumototal"
+}

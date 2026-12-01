@@ -1,0 +1,21 @@
+# datos, modelos y salidas (no van al repositorio)
+data/
+produccion/
+frames*/
+**/state/frames/
+**/state/data/
+**/state/modelos/
+**/state/scores/*.npz
+*.parquet
+*.csv.gz
+*.zip
+*.tgz
+*.db
+*.db-journal
+input/
+output/
+input_procesados/
+__pycache__/
+*.pyc
+.venv/
+.env

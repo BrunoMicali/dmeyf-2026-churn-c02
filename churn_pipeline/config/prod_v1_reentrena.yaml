@@ -1,0 +1,71 @@
+# Pipeline productivo (consigna de los lunes). Rutas relativas a la carpeta churn_pipeline/.
+root: ../prod                       # contiene input/, output/ y state/
+
+init:                               # datos permitidos para definir estrategias y modelos: 201901-201912
+  source_parquet: ../data/parquet_c02   # historia en Parquet (se descarta la clase: se recalcula por presencia)
+  first: 201901
+  last: 201912
+  warm_from: 201907                 # calentamiento: se puntúan 201907-201912 como si el pipeline ya corriera
+
+champion: campeon                   # el único que va a output/; los demás se comparan en el panel
+# Elegidos con datos de 2019 (scripts/valida_2019.py, folds 201907-201910, 10 semillas):
+#   E0 (sin historia) 202,8 M · E6 (ensamble con lags) 223,2 M · H1 (E6 + forma de 6 meses) 224,4 M
+
+models:                             # mismas opciones que las variantes de config/c02_ladder.yaml
+  campeon:          {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}}
+  retador_ensamble: {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false}
+  retador_base:     {n_train: 3, seeds: 10, members: [base], lags: [], dominio: false}
+  retador_perfiles: {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, perfil: {k: 8}}
+  retador_baja3:    {n_train: 3, seeds: 10, members: [base, baja12, baja1], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, baja3: {n_train: 3}}
+  # baja3: 4.º miembro para el punto ciego del +3 (CONTINUA en t, BAJA+2 en t+1; entrena en M-5..M-3). 2019: +1,7 M meseta,
+  # gana 4/4 folds, Δ/ruido 4,4; en 202002-202004 no se confirma (meseta -1,4, regla +2,2). Retador en observación.
+  # PERF en 2019: +1,5 M sobre H1, gana 3 de 4 folds (Δ/ruido 1,7): no alcanza para reemplazar al campeón, se sigue en paralelo
+
+adapt:
+  drop_broken: true                 # mes con variables rotas: reentrenar sin ellas (ROTAS en 201910: +2,7 M meseta, +7,2 M con la regla)
+perfiles_salida: true               # columnas perfil / perfil_tasa_b2 / perfil_desc en output (informativas)
+perfiles_k: 8
+
+train:
+  undersample: 0.1                  # todas las bajas + 10 % de CONTINUA por semilla
+  threads: 14                       # notebook de 16 hilos: dejar 2 libres
+  rounds: 275
+  # LightGBM: configuración de C01. Optuna SÓLO con 2019 (config/c19_optuna.yaml, 40 pruebas en 201907-201909) no la mejora:
+  # +1,2 M en los folds de ajuste (dentro del ruido) y en el control 201910 (H1 completo, 10 semillas) empata:
+  # meseta 246,2 vs 247,0 M, K regla 256,5 vs 254,2 M, óptimo 273,5 vs 275,6 M. Se mantiene C01.
+  params:
+    learning_rate: 0.01703
+    num_leaves: 29
+    min_data_in_leaf: 95
+    feature_fraction: 0.1702
+    bagging_fraction: 0.5914
+    bagging_freq: 1
+    lambda_l1: 0.0284
+    lambda_l2: 0.0053
+    max_bin: 63
+  seeds: [20260920, 20260921, 20260922, 20260923, 20260924, 20260925, 20260926, 20260927, 20260928, 20260929,
+          20260930, 20260931, 20260932, 20260933, 20260934, 20260935, 20260936, 20260937, 20260938, 20260939]
+
+business:                           # CONFIRMAR con la cátedra
+  gain: 1072500
+  cost: 27500
+  k_range: [4000, 15000]           # en 2019 el K óptimo fue 2,8-4,5 % de los clientes (3.700-6.000)
+  k0_mult: 1.25                     # K = 1,25 x K0 (2019: 1,25 gana los 4 folds a 1,5; elegido dejando un fold afuera); K0 = clientes con probabilidad calibrada > prob_threshold
+  prob_threshold: 0.025             # equilibrio = cost / (gain + cost)
+  k0_jump: 2.0                      # si K0 sale de [mediana/2, mediana*2] de los 3 meses previos: K de respaldo
+  meseta: [0.025, 0.045]           # ganancia media con K entre 2,5 % y 4,5 % de la cartera del mes (banda relativa)
+
+quality:
+  zero_off: 0.9                     # "apagada": >= 90 % ceros ...
+  zero_base: 0.6                    # ... cuando la mediana histórica era <= 60 %
+  null_off: 0.9
+  null_base: 0.5
+  rows_change: 0.05                 # alerta si los clientes cambian más de 5 % contra el mes anterior
+  psi_alert: 0.25                   # variable con drift
+  max_vars_drift: 15                # alerta si hay más que estas
+  psi_score_alert: 0.10             # drift de la distribución de probabilidades contra el mes anterior
+  gain_drop: 0.6                    # alerta si la ganancia real del campeón < 60 % de su mediana
+  min_efficiency: 0.7               # alerta si la ganancia real < 70 % de la óptima del mes
+  max_seconds: 720                  # alerta si el ciclo pasa de 12 minutos (límite: 15)
+
+output_extra: [cliente_antiguedad, cliente_edad, mcuentas_saldo, ctrx_quarter, cpayroll_trx]

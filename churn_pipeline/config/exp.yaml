@@ -1,0 +1,69 @@
+# ============================================================================
+# Perfil EXPERIMENTACIÓN: buscar el mejor modelo (todo encendido, con Optuna).
+# Cada paso tiene `enabled`. Se ejecutan en el orden en que aparecen.
+# Override por consola:  python run.py features.rolling.enabled=false
+# ============================================================================
+run:
+  output_dir: runs
+  cache_dir: cache            # caché por etapa (quality, features)
+  use_cache: true
+  params_file: artifacts/best_params.yaml   # Optuna lo escribe; el perfil mensual lo lee
+  seed: 102191
+  mlflow: false
+
+data:
+  parquet_path: data/parquet  # salida de: python -m churn.ingest <csv> data/parquet
+  id_col: numero_de_cliente
+  month_col: foto_mes
+  target_col: clase_ternaria
+  months: null                # null = todos; o lista para cargar menos memoria
+
+business:                     # valores de C01: CONFIRMAR en el reglamento de la competencia nueva
+  gain: 1072500               # por BAJA+2 incluida en la lista
+  cost: 27500                 # por cada otro cliente incluido (prob. de equilibrio = 0,025)
+  k_range: [8000, 15000]      # envíos permitidos; null = sin restricción (datos de prueba chicos)
+
+# ---------------------------------------------------------------- 1. calidad
+quality:
+  schema_check:  {enabled: true, fail_on_duplicates: true}
+  nulls_report:  {enabled: true, jump_threshold: 0.10}
+  broken_vars:   {enabled: true, action: na}            # na | report
+  constant_cols: {enabled: true, drop: true}
+  drift_psi:     {enabled: true, threshold: 0.25, current_months: 2, drop_drifted: false}
+
+# ---------------------------------------------------------------- 2. features
+features:
+  inflation: {enabled: true, method: rank, prefixes: [m, Visa_m, Master_m]}   # rank | ipc
+  ratios:
+    enabled: true
+    pairs: [[mtarjeta_visa_consumo, Visa_mlimitecompra], [mpayroll, mcuentas_saldo]]
+  lags:      {enabled: true, n: [1, 2, 3, 6]}
+  deltas:    {enabled: true, n: [1, 2, 3]}
+  rolling:   {enabled: true, windows: [3, 6], aggs: [mean, min, max]}
+  trend:     {enabled: true, window: 6}
+
+# ---------------------------------------------------------------- 3. modelo
+train:
+  target:        {enabled: true, positive_train: [BAJA+1, BAJA+2], positive_eval: [BAJA+2]}
+  split:
+    enabled: true
+    train:       [202101, 202102, 202103, 202104, 202105, 202106, 202107, 202108, 202109, 202110, 202111, 202112, 202201, 202202]
+    valid:       [202204]          # hueco de 1 mes respecto de train (baja+2)
+    test:        [202206]          # holdout para ganancia y k óptimo
+    final_train: [202101, 202102, 202103, 202104, 202105, 202106, 202107, 202108, 202109, 202110, 202111, 202112, 202201, 202202, 202203, 202204, 202205, 202206]
+    predict:     [202208]
+    inter_eval:  [202205]          # mes intermedio (sólo BAJA+1) antes de test: test - 1
+    inter_final: [202207]          # mes intermedio antes de predict: predict - 1
+    require_history: true          # excluye de train los meses sin mes anterior
+  members:                       # ensamble: base / baja12 / baja1. Apagado = un único modelo
+    enabled: true
+    list:
+      - {name: base,   positive: [BAJA+2],          intermediate: false}
+      - {name: baja12, positive: [BAJA+1, BAJA+2], intermediate: true}
+      - {name: baja1,  positive: [BAJA+1],          intermediate: true}
+  undersampling: {enabled: true, ratio: 0.1, seed: 1}
+  semillerio:    {enabled: true, n: 10, base_seed: 102191}
+  canaritos:     {enabled: true, n: 20, seeds: 5, min_votes: 0.5, cut: max, rounds: 200}
+  optuna:        {enabled: true, trials: 50, timeout: 3600, early_stopping: 100, storage: "sqlite:///artifacts/optuna.db"}
+  evaluate:      {enabled: true, smooth: 0}
+  final:         {enabled: true, k: null}                   # k fijo o null = usa k_ratio de evaluate

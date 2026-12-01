@@ -1,0 +1,69 @@
+OPT1:
+  n_train: 3
+  seeds: 30
+  members:
+  - base
+  - baja12
+  lags:
+  - 1
+  - 2
+  dominio: false
+  hist6:
+    n: 6
+    vars: 30
+  fechas: true
+  params:
+    num_leaves: 41
+    learning_rate: 0.011993453164893256
+    min_data_in_leaf: 56
+    feature_fraction: 0.6224903341109396
+    bagging_fraction: 0.9637045991034312
+    lambda_l2: 0.06566538062027613
+  rounds: 575
+  undersample: 0.1
+OPT2:
+  n_train: 3
+  seeds: 30
+  members:
+  - base
+  - baja12
+  lags:
+  - 1
+  - 2
+  dominio: false
+  hist6:
+    n: 6
+    vars: 30
+  fechas: true
+  params:
+    num_leaves: 35
+    learning_rate: 0.012799582080850072
+    min_data_in_leaf: 57
+    feature_fraction: 0.6045651593250414
+    bagging_fraction: 0.9751116393638621
+    lambda_l2: 0.07248462544110251
+  rounds: 625
+  undersample: 0.1
+OPT3:
+  n_train: 3
+  seeds: 30
+  members:
+  - base
+  - baja12
+  lags:
+  - 1
+  - 2
+  dominio: false
+  hist6:
+    n: 6
+    vars: 30
+  fechas: true
+  params:
+    num_leaves: 40
+    learning_rate: 0.014186478469388244
+    min_data_in_leaf: 57
+    feature_fraction: 0.46544926886300375
+    bagging_fraction: 0.9461766322868919
+    lambda_l2: 0.09354207359605515
+  rounds: 400
+  undersample: 0.1

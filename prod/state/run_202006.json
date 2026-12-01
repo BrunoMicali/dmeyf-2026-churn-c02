@@ -1,0 +1,68 @@
+{
+ "mes": 202006,
+ "etapas": {
+  "leer": 5.4,
+  "calidad": 0.4,
+  "etiquetas": 13.2,
+  "variables": 5.1,
+  "modelos": 235.9,
+  "salida": 1.0,
+  "evaluacion": 0.2,
+  "monitoreo": 0.9
+ },
+ "alertas": [
+  "47 variables rotas o apagadas (se anulan): active_quarter, catm_trx, catm_trx_other, ccajas_consultas, ccajas_depositos, ccajas_extracciones, ccajas_otras, ccajas_transacciones, ccajeros_propios_descuentos, ccallcenter_transacciones",
+  "K0=1,184 fuera de rango contra la mediana de los 3 meses previos (4,170): se usa K de respaldo 6,441 (en vez de 4,000)"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 109.3,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 862
+  },
+  {
+   "modelo": "retador_ensamble",
+   "segundos": 112.2,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "retador_base",
+   "segundos": 14.4,
+   "train": [
+    202002,
+    202003,
+    202004
+   ],
+   "inter": [
+    202005
+   ],
+   "variables": 144
+  }
+ ],
+ "filas": 152712,
+ "rotas": 47,
+ "K0": 1184,
+ "K": 6441,
+ "clientes": 152712,
+ "evaluado": 202004,
+ "vars_drift": 48,
+ "psi_mediana": 0.007298657571236489,
+ "psi_puntaje": 1.4290258806853353,
+ "top_drift": "ctrx_quarter, cpayroll_trx, mpayroll, ctransferencias_recibidas, ctransferencias_emitidas"
+}

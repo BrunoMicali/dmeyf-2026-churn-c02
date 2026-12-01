@@ -1,0 +1,113 @@
+{
+ "mes": 202006,
+ "etapas": {
+  "leer": 5.3,
+  "calidad": 0.4,
+  "etiquetas": 16.7,
+  "variables": 4.7,
+  "modelos": 175.3,
+  "salida": 5.7,
+  "evaluacion": 1.6,
+  "monitoreo": 1.2
+ },
+ "alertas": [
+  "47 variables rotas o apagadas (se anulan): active_quarter, catm_trx, catm_trx_other, ccajas_consultas, ccajas_depositos, ccajas_extracciones, ccajas_otras, ccajas_transacciones, ccajeros_propios_descuentos, ccallcenter_transacciones",
+  "adaptaci\u00f3n: el retador con reentrenamiento se entren\u00f3 sin las 47 variables rotas del mes"
+ ],
+ "modelos": [
+  {
+   "modelo": "campeon",
+   "segundos": 63.7,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 862,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "perfiles",
+   "segundos": 37.3,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 879,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "balance",
+   "segundos": 44.8,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 874,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "baja3",
+   "segundos": 29.5,
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906,
+    201907,
+    201908,
+    201909,
+    201910
+   ],
+   "inter": [
+    201911
+   ],
+   "variables": 862,
+   "sin_rotas": 47
+  },
+  {
+   "modelo": "reentrena",
+   "segundos": 0.0,
+   "train": [],
+   "inter": [],
+   "variables": null,
+   "reutilizado": true
+  }
+ ],
+ "filas": 152712,
+ "rotas": 47,
+ "K0": 6478,
+ "K": 5345,
+ "clientes": 152712,
+ "evaluado": 202004,
+ "vars_drift": 48,
+ "psi_mediana": 0.007298657571236489,
+ "psi_puntaje": 2.579702249858966,
+ "top_drift": "ctrx_quarter, cpayroll_trx, mpayroll, ctransferencias_recibidas, ctransferencias_emitidas"
+}

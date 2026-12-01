@@ -1,0 +1,78 @@
+{
+ "mes": 201908,
+ "etapas": {
+  "leer": 0.0,
+  "calidad": 0.3,
+  "etiquetas": 4.5,
+  "variables": 2.0,
+  "modelos": 390.5,
+  "salida": 0.0,
+  "evaluacion": 0.0,
+  "monitoreo": 1.0
+ },
+ "alertas": [],
+ "modelos": [
+  {
+   "modelo": "E0",
+   "segundos": 27.3,
+   "train": [
+    201904,
+    201905,
+    201906
+   ],
+   "inter": [
+    201907
+   ],
+   "variables": 144
+  },
+  {
+   "modelo": "E3",
+   "segundos": 56.8,
+   "train": [
+    201904,
+    201905,
+    201906
+   ],
+   "inter": [
+    201907
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "E6",
+   "segundos": 147.0,
+   "train": [
+    201904,
+    201905,
+    201906
+   ],
+   "inter": [
+    201907
+   ],
+   "variables": 712
+  },
+  {
+   "modelo": "H1",
+   "segundos": 159.4,
+   "train": [
+    201904,
+    201905,
+    201906
+   ],
+   "inter": [
+    201907
+   ],
+   "variables": 862
+  }
+ ],
+ "filas": 131775,
+ "rotas": 0,
+ "K0": 3791,
+ "K": 6000,
+ "clientes": 131775,
+ "evaluado": null,
+ "vars_drift": 4,
+ "psi_mediana": 0.000549620254087709,
+ "psi_puntaje": 0.010611626488814876,
+ "top_drift": "ctransferencias_recibidas, mtransferencias_recibidas, cpagodeservicios, mpagodeservicios, mrentabilidad"
+}

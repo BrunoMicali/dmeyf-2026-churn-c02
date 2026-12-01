@@ -1,0 +1,112 @@
+{
+  "procesados": {
+    "201901": {
+      "fase": "historia",
+      "segundos": 2.4
+    },
+    "201902": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201903": {
+      "fase": "historia",
+      "segundos": 1.8
+    },
+    "201904": {
+      "fase": "historia",
+      "segundos": 1.8
+    },
+    "201905": {
+      "fase": "historia",
+      "segundos": 1.7
+    },
+    "201906": {
+      "fase": "historia",
+      "segundos": 1.9
+    },
+    "201907": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201908": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201909": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201910": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201911": {
+      "fase": "historia",
+      "segundos": 2.4
+    },
+    "201912": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201907w": {
+      "fase": "calentamiento"
+    },
+    "201908w": {
+      "fase": "calentamiento"
+    },
+    "201909w": {
+      "fase": "calentamiento"
+    },
+    "201910w": {
+      "fase": "calentamiento"
+    },
+    "201911w": {
+      "fase": "calentamiento"
+    },
+    "201912w": {
+      "fase": "calentamiento"
+    },
+    "202001": {
+      "fase": "produccion",
+      "archivo": "202001.csv",
+      "fin": "2026-11-11 17:49:34",
+      "segundos": 1.0,
+      "nota": "tiempos medidos en la VM de desarrollo (2 n\u00facleos, con pausas)"
+    },
+    "202002": {
+      "fase": "produccion",
+      "archivo": "202002.csv",
+      "fin": "2026-11-11 17:49:34",
+      "segundos": 0.1,
+      "nota": "tiempos medidos en la VM de desarrollo (2 n\u00facleos, con pausas)"
+    },
+    "202003": {
+      "fase": "produccion",
+      "archivo": "202003.csv",
+      "fin": "2026-11-11 17:49:34",
+      "segundos": 0.2,
+      "nota": "tiempos medidos en la VM de desarrollo (2 n\u00facleos, con pausas)"
+    },
+    "202004": {
+      "fase": "produccion",
+      "archivo": "202004.csv",
+      "fin": "2026-11-11 17:49:34",
+      "segundos": 0.0,
+      "nota": "tiempos medidos en la VM de desarrollo (2 n\u00facleos, con pausas)"
+    },
+    "202005": {
+      "fase": "produccion",
+      "archivo": "202005.csv",
+      "fin": "2026-11-11 17:49:35",
+      "segundos": 0.1,
+      "nota": "tiempos medidos en la VM de desarrollo (2 n\u00facleos, con pausas)"
+    },
+    "202006": {
+      "fase": "produccion",
+      "archivo": "202006.csv",
+      "fin": "2026-11-11 17:49:37",
+      "segundos": 2.2,
+      "nota": "tiempos medidos en la VM de desarrollo (2 n\u00facleos, con pausas)"
+    }
+  }
+}

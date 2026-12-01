@@ -1,0 +1,95 @@
+# Pipeline productivo, versión 2: DOS PIPELINES (como en la clase).
+#   ENTRENAMIENTO (offline, `entrenar`): catálogo de modelos congelados, entrenados una vez SÓLO con 2019.
+#   PRODUCCIÓN (`run`, cada mes, segundos): carga los modelos, puntúa, ensambla, decide K, evalúa y monitorea.
+# Versión anterior (reentrenaba todo cada mes): config/prod_v1_reentrena.yaml
+root: ../produccion                    # contiene input/, output/ y state/
+
+init:                               # datos permitidos para definir estrategias y modelos: 201901-201912
+  source_parquet: ../data/parquet_c02
+  first: 201901
+  last: 201912
+  warm_from: 201912                 # calentamiento: 201912 es el primer mes fuera de muestra del catálogo
+
+catalogo:                           # pipeline de entrenamiento
+  train: [201903, 201904, 201905, 201906, 201907, 201908, 201909, 201910]   # todos los meses de 2019 con BAJA+2 conocida
+  inter: [201911]                   # BAJA+1 de 201911 (se conoce con 201912)
+  mes_referencia: 201912            # se puntúa al terminar, como control
+
+# Campeón: divf (H1 + fechas relativas, mora y "pasó a cero" + árboles grandes). Elegido con 2019: mejor variante y mejor
+# combinación en 201907-201910 (K 3,5 %: 1.017 M vs 990 M del ensamble anterior; sumarle otros modelos lo empeora).
+# Confirmación 2020 (prod3, congelado, 201912-202004): 898,6 M vs 850,2 M del ensamble anterior; gana los 5 meses.
+champion: divf
+models:
+  # miembros: base (BAJA+2) + baja12 (BAJA+1 ∪ BAJA+2). Sin el miembro baja1: en 2019 restaba 10-15 M/mes en todos los
+  # modelos (H1, DIV, FECHAS, DIVF, ET, REG; 4/4 meses): empuja al top a clientes que se van el mes próximo.
+  campeon:   {n_train: 3, seeds: 10, members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}}
+  divf:      {n_train: 3, seeds: 10, members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, fechas: true, params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}}
+  # divf = H1 + fechas relativas/mora/"pasó a cero" + árboles grandes (DIV). 2019: +6,1 M meseta, 4/4, mejor combinación
+  # (1.017 con K 3,5 % vs 990 del ensamble anterior); 2020 (confirmación, 3 meses de ventana): 1.247 vs 1.183.
+  base_simple: {n_train: 3, seeds: 10, members: [base], lags: [], dominio: false}   # referencia: LightGBM sólo con las variables del mes
+  # retador: el pipeline v1 (reentrena cada mes con los 3 últimos meses y sin las variables rotas del mes).
+  reentrena: {n_train: 3, seeds: 10, members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, reentrena: true}
+  # respaldo (opción a): divf con la MISMA ventana larga del catálogo, reentrenado en el mes sin las variables rotas.
+  # Sólo se entrena el mes en que se activa la contingencia. Estrés v2 (scripts/estres2_eval.py): gana a la opción b
+  # (divf móvil de 3 meses) en 9/10 roturas, ~+5 M por mes en promedio.
+  respaldo_divf: {n_train: 3, seeds: 5,   members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, fechas: true, params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}, reentrena: true, ventana_catalogo: true, solo_contingencia: true}
+
+adapt:
+  drop_broken: true                 # el retador que reentrena se entrena sin las variables rotas del mes
+  arrastrar_rotas: true            # congelados: rotas del mes = valor del cliente en m-1 (no NA). Estrés ampliado:
+                                    # NA es siempre lo peor (−3 a −32 M/mes vs respaldo); m-1 recupera 5-28 M/mes.
+  respaldo_rotas: respaldo_divf     # contingencia: se entrega el divf reentrenado sin las rotas (ventana larga)
+  umbral_peso: 0.10                 # contingencia si las rotas pesan >= 10 % de la importancia del divf.
+                                    # Estrés v2 con divf (201909-201910, NA en el mes T): peso 6 %: el respaldo pierde 3 M;
+                                    # 14 %: +4 M; 22 %: +9 a +12 M; 48-74 %: +37 a +90 M. Cruce interpolado ~9 %.
+                                    # Roturas en T-1 (sólo lags): el congelado pierde ~5 M aun con 50-60 % de peso: no se actúa.
+                                    # Drift simulado (montos x0,5): sin daño, reentrenar no mejora: el drift no es rotura.
+  max_rotas: 10                     # criterio anterior (sólo si no hay umbral_peso)
+perfiles_salida: true
+perfiles_k: 8
+
+train:
+  undersample: 0.1                  # todas las bajas + 10 % de CONTINUA por semilla
+  threads: 14                       # notebook de 16 hilos: dejar 2 libres
+  rounds: 275
+  # LightGBM: configuración de C01. Optuna SÓLO con 2019 (config/c19_optuna.yaml, 40 pruebas en 201907-201909) no la mejora:
+  # +1,2 M en los folds de ajuste (dentro del ruido) y en el control 201910 (H1 completo, 10 semillas) empata:
+  # meseta 246,2 vs 247,0 M, K regla 256,5 vs 254,2 M, óptimo 273,5 vs 275,6 M. Se mantiene C01.
+  params:
+    learning_rate: 0.01703
+    num_leaves: 29
+    min_data_in_leaf: 95
+    feature_fraction: 0.1702
+    bagging_fraction: 0.5914
+    bagging_freq: 1
+    lambda_l1: 0.0284
+    lambda_l2: 0.0053
+    max_bin: 63
+  seeds: [20260920, 20260921, 20260922, 20260923, 20260924, 20260925, 20260926, 20260927, 20260928, 20260929,
+          20260930, 20260931, 20260932, 20260933, 20260934, 20260935, 20260936, 20260937, 20260938, 20260939]
+
+business:                           # CONFIRMAR con la cátedra
+  gain: 1072500
+  cost: 27500
+  k_range: [4000, 15000]
+  k_frac: 0.035                     # K = 3,5 % de la cartera. Elegido con 2019 (grilla 2-5,5 %); en 2020 +47 M vs 1,25·K0
+  k0_mult: 1.25                     # regla anterior (queda como política en sombra)
+  prob_threshold: 0.025
+  k0_jump: 2.0
+  meseta: [0.025, 0.045]           # ganancia media con K entre 2,5 % y 4,5 % de la cartera del mes (banda relativa)
+
+quality:
+  zero_off: 0.9                     # "apagada": >= 90 % ceros ...
+  zero_base: 0.6                    # ... cuando la mediana histórica era <= 60 %
+  null_off: 0.9
+  null_base: 0.5
+  rows_change: 0.05                 # alerta si los clientes cambian más de 5 % contra el mes anterior
+  psi_alert: 0.25                   # variable con drift
+  max_vars_drift: 15                # alerta si hay más que estas
+  psi_score_alert: 0.10             # drift de la distribución de probabilidades contra el mes anterior
+  gain_drop: 0.6                    # alerta si la ganancia real del campeón < 60 % de su mediana
+  min_efficiency: 0.7               # alerta si la ganancia real < 70 % de la óptima del mes
+  exit_drop: 0.5                    # alerta si la tasa de salidas del mes anterior < 50 % de su mediana
+  max_seconds: 720                  # alerta si el ciclo pasa de 12 minutos (límite: 15)
+
+output_extra: [cliente_antiguedad, cliente_edad, mcuentas_saldo, ctrx_quarter, cpayroll_trx]

@@ -1,0 +1,106 @@
+{
+  "procesados": {
+    "201901": {
+      "fase": "historia",
+      "segundos": 2.4
+    },
+    "201902": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201903": {
+      "fase": "historia",
+      "segundos": 1.8
+    },
+    "201904": {
+      "fase": "historia",
+      "segundos": 1.8
+    },
+    "201905": {
+      "fase": "historia",
+      "segundos": 1.7
+    },
+    "201906": {
+      "fase": "historia",
+      "segundos": 1.9
+    },
+    "201907": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201908": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201909": {
+      "fase": "historia",
+      "segundos": 2.1
+    },
+    "201910": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201911": {
+      "fase": "historia",
+      "segundos": 2.4
+    },
+    "201912": {
+      "fase": "historia",
+      "segundos": 2.0
+    },
+    "201907w": {
+      "fase": "calentamiento"
+    },
+    "201908w": {
+      "fase": "calentamiento"
+    },
+    "201909w": {
+      "fase": "calentamiento"
+    },
+    "201910w": {
+      "fase": "calentamiento"
+    },
+    "201911w": {
+      "fase": "calentamiento"
+    },
+    "201912w": {
+      "fase": "calentamiento"
+    },
+    "202001": {
+      "fase": "produccion",
+      "archivo": "202001.csv",
+      "fin": "2026-11-12 02:39:09",
+      "segundos": 45.1
+    },
+    "202002": {
+      "fase": "produccion",
+      "archivo": "202002.csv",
+      "fin": "2026-11-12 02:57:33",
+      "segundos": 111.4
+    },
+    "202003": {
+      "fase": "produccion",
+      "archivo": "202003.csv",
+      "fin": "2026-11-12 03:05:59",
+      "segundos": 50.2
+    },
+    "202004": {
+      "fase": "produccion",
+      "archivo": "202004.csv",
+      "fin": "2026-11-12 03:14:10",
+      "segundos": 6.7
+    },
+    "202005": {
+      "fase": "produccion",
+      "archivo": "202005.csv",
+      "fin": "2026-11-12 03:21:50",
+      "segundos": 6.4
+    },
+    "202006": {
+      "fase": "produccion",
+      "archivo": "202006.csv",
+      "fin": "2026-11-12 03:35:16",
+      "segundos": 81.4
+    }
+  }
+}

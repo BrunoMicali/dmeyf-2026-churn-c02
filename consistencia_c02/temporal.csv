@@ -1,0 +1,9 @@
+control,casos,proporcion
+meses consecutivos analizados,4522124,
+antigüedad no avanza 1 entre meses consecutivos,0,0.0
+antigüedad retrocede,0,0.0
+edad baja,76,0.000016806261836252168
+edad sube más de 1 en un mes,117,0.00002587279782686189
+clientes con huecos (faltan meses y vuelven),276,0.0014911342344970664
+BAJA+1 que vuelven a la base,277,0.013366145531750627
+BAJA+2 que vuelven a la base,248,0.012427962916562264
