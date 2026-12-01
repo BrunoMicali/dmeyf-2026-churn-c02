@@ -4,7 +4,7 @@ Pipeline mensual que, para cada `input/<yyyymm>.csv` sin clase, escribe `output/
 
 ## Versión final
 
-| | |
+| Componente | Decisión |
 |---|---|
 | Modelo | `divf`: LightGBM con historia del cliente (lags 1–2, forma de 6 meses), fechas relativas, mora y eventos "pasó a cero". Usa 127 hojas, lr 0,03, min_data 300 y 10 semillas. |
 | Ensamble | miembros `base` (BAJA+2) y `baja12` (BAJA+1 ∪ BAJA+2); sacar `baja1` suma 10–15 M/mes |
@@ -25,6 +25,32 @@ windows\prueba_completa_2020.bat  # historia 2019 + catálogo, luego 202001..202
 ```
 
 Para la ejecución mensual corré `uv run --frozen python -m churn.prod run config\prod.yaml`, o `prod watch` para que vigile `input/`. Los datos (`data/`) no están en el repositorio. Ver `churn_pipeline/README_PRODUCCION.md`.
+
+## Qué se probó y qué quedó
+
+Todo medido en los folds 201907–201910 con distribución de 20 semillas (Δ = ganancia por mes contra divf, modelo promedio de semillas).
+
+| Etapa | Qué se probó | Resultado | Decisión |
+|---|---|---|---|
+| Target engineering | miembros del ensamble (base, baja12, baja1, BAJA+3), descartar BAJA+1 confusas, pesos a positivos | sacar `baja1`: +10 a +15 M/mes en 4/4; volver a meterlo: −11,5 | miembros [base, baja12] |
+| Variables | lags, forma de 6 meses, fechas relativas, ratios, cierres, historia del puntaje, perfiles, balance | fechas +3,3 (4/4); ratios +1,1; el resto, ruido | divf (H1 + fechas) |
+| Normalización | montos en IPC, percentil, escala o z por mes | todas restan (z −5,9, escala −1,6) | sin normalizar |
+| Actualización | ventana móvil de 3 meses, creciente, congelada | creciente +12,5 M en 4 meses (20/20 semillas); congelada de 3 meses −3,3 | ventana larga |
+| Optuna | 80 pruebas, las 3 mejores con 30 semillas | cada semilla mejora, el promedio pierde (−0,5 a −0,9) | parámetros de divf |
+| Grupos de variables | sacar cada uno de 23 bloques | ninguno resta; clave: préstamos −10,8, cuentas y saldos −7,9 | sin algoritmo genético |
+| Variables rotas | NA, mes anterior, respaldo reentrenado, promedio; 5 escenarios | NA siempre lo peor (−3 a −32); respaldo gana con roturas fuertes | mes anterior + respaldo si pesan ≥ 10 % |
+| Regla de K | fracción fija, K óptimo de M−2, Platt, tasa de BAJA+1 | fracción fija gana; meseta 3–3,75 % | K = 3,5 % |
+
+El detalle de cada experimento está en `exp19/experimentos.md` y en `resultados_nube/`.
+
+## Monitoreo
+
+Cada mes el pipeline guarda un reporte (`state/reportes/reporte_<M>.md`) y alimenta dos tableros Streamlit:
+
+- **Comercial** (`windows\tablero_comercial.bat`): a quién contactar, cómo salió cada campaña y dónde rinde.
+- **Técnico** (`windows\tablero_tecnico.bat`): 11 indicadores con umbrales, drift (PSI), variables rotas, calibración, degradación y alertas.
+
+La ganancia real se calcula a mes vencido, cuando llega la clase de M−2. Las políticas alternativas de K se calculan en sombra para compararlas.
 
 ## Estructura
 
