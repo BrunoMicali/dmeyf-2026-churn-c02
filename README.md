@@ -2,6 +2,8 @@
 
 Pipeline mensual que, para cada `input/<yyyymm>.csv` sin clase, escribe `output/churn_<yyyymm>.csv` con `numero_de_cliente`, `probabilidad` y `enviar` (a quién mandar el estímulo de retención). Cada mes corre en menos de 15 minutos. Los modelos y las estrategias se eligieron **solo con 2019**. 202001–202006 se procesan como ejecución mensual simulada.
 
+> **Para entender todo el proceso** (objetivo, reglas, datos, cronología, decisiones con su evidencia, lo descartado, lo que no se hizo, límites y limitaciones) leé **[docs/PROCESO.md](docs/PROCESO.md)**.
+
 ## Versión final
 
 | Componente | Decisión |
@@ -56,6 +58,7 @@ La ganancia real se calcula a mes vencido, cuando llega la clase de M−2. Las p
 
 | Carpeta | Qué hay |
 |---|---|
+| `docs/PROCESO.md` | **el proceso completo, de punta a punta** |
 | `churn_pipeline/` | **código final**: `churn/` (backtest, features, producción), `config/` (prod.yaml y configs de experimentos), `dashboard/` (tableros Streamlit), `scripts/`, `nube/` (corrida en Google Cloud), `windows/` (lanzadores) |
 | `churn_pipeline/*.md` | README de producción, informe para el auditor, anexo de la base de datos |
 | `exp19/` | bitácora de experimentos (`experimentos.md`) y calidad de variables por mes |
