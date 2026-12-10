@@ -96,3 +96,11 @@ quality:
   max_seconds: 720                  # alerta si el ciclo pasa de 12 minutos (límite: 15)
 
 output_extra: [cliente_antiguedad, cliente_edad, mcuentas_saldo, ctrx_quarter, cpayroll_trx]
+
+# Nombres para tableros y reportes. Los identificadores internos (carpetas, columnas) no cambian.
+nombres:
+  divf: "Principal: historia + fechas"
+  campeon: "Retador: solo historia (H1)"
+  base_simple: "Referencia: sin historia"
+  reentrena: "Retador: reentrenado cada mes"
+  respaldo_divf: "Respaldo: sin variables rotas"

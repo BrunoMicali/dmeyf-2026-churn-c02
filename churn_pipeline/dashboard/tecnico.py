@@ -13,7 +13,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _comun import B, CHAMP, Q, REF, S, barras_ic, cargar, con_ic, entregado, nombre_mes  # noqa: E402
+from _comun import B, CHAMP, Q, REF, S, barras_ic, cargar, con_ic, entregado, nm, nombre_mes  # noqa: E402
 
 st.set_page_config(page_title="Churn · tablero técnico", layout="wide")
 H, R, P = cargar()
@@ -68,7 +68,7 @@ rows = [
      estado(float(last.get("psi_puntaje") or 0), Q["psi_score_alert"], 0.25), f"≤ {Q['psi_score_alert']}"),
     ("Datos", "Salidas del último mes vs normal", "caída" if "salidas de clientes cayeron" in str(last.get("alertas")) else "normal",
      "🟡" if "salidas de clientes cayeron" in str(last.get("alertas")) else "🟢", "≥ 50 % de la mediana"),
-    ("Modelo", "Modelo entregado", ent, "🟢" if ent == CHAMP else "🟡", f"= {CHAMP}"),
+    ("Modelo", "Modelo entregado", nm(ent), "🟢" if ent == CHAMP else "🟡", f"= {nm(CHAMP)}"),
     ("Modelo", "Eficiencia real (último mes evaluado)", f"{eff:.0%}" if eff is not None else "—",
      estado(eff, 0.9, 0.7, mayor_es_malo=False), "≥ 90 %"),
     ("Modelo", "Degradación: meseta vs reentrena (M)", f"{d_last:+.1f}" if d_last is not None else "—", deg,
@@ -87,7 +87,7 @@ n_r, n_y = (sem["estado"] == "🔴").sum(), (sem["estado"] == "🟡").sum()
 c = st.columns(6)
 c[0].metric("Estado", "🔴 crítico" if n_r else ("🟡 atención" if n_y else "🟢 normal"), f"{n_r} críticos · {n_y} atención",
             delta_color="off")
-c[1].metric("Modelo entregado", ent, f"K = {int(last['K']):,}".replace(",", "."), delta_color="off")
+c[1].metric("Modelo entregado", nm(ent), f"K = {int(last['K']):,}".replace(",", "."), delta_color="off")
 c[2].metric("Tiempo del ciclo", f"{last['segundos_total']:.0f} s", "límite 900 s", delta_color="off")
 if u is not None:
     c[3].metric(f"Ganancia real {u['foto_mes']}", f"{u['ganancia']:.0f} M", f"óptima {u['ganancia_optima']:.0f} M", delta_color="off")
@@ -103,8 +103,9 @@ with b:
     for x in al or ["Sin alertas"]:
         (st.error if any(k in x for k in ("contingencia", "rotas", "cayó", "eficiencia")) else st.warning)(x[:300])
 
-t1, t_salud, t2, t3, t4, t5, t_rep = st.tabs(["Rendimiento", "Salud del modelo", "Modelos y degradación", "Datos",
-                                      "K y calibración", "Operación", "Reportes"])
+t1, t_salud, t2, t3, t4, t5, t_rep, t_flujo, t_glos = st.tabs(
+    ["Rendimiento", "Salud del modelo", "Modelos y degradación", "Datos", "K y calibración", "Operación", "Reportes",
+     "Flujo de decisión", "Glosario"])
 
 # ------------------------------------------------------------------ rendimiento
 with t1:
@@ -147,27 +148,25 @@ with t2:
         tot = pd.DataFrame({"meseta media (M)": piv.mean(), "Δ vs entregado (M/mes)": dif.mean().reindex(piv.columns).fillna(0),
                             "meses que le gana": (dif > 0).sum().reindex(piv.columns).fillna(0).astype(int), "AUC medio":
                             R.groupby("modelo")["auc"].mean()}).sort_values("meseta media (M)", ascending=False)
-        tot.index = [f"{i} (entregado)" if i == CHAMP else i for i in tot.index]
+        tot.index = [f"{nm(i)} (entregado)" if i == CHAMP else nm(i) for i in tot.index]
         a, b = st.columns([2, 3])
         a.markdown("**Campeón vs retadores** (meseta = ganancia media con K entre 2,5 % y 4,5 % de la cartera)")
         a.dataframe(tot.style.format({"meseta media (M)": "{:.1f}", "Δ vs entregado (M/mes)": "{:+.2f}", "AUC medio": "{:.3f}"}),
                     width="stretch")
         dd = dif.reset_index().melt("foto_mes", var_name="modelo", value_name="Δ meseta")
         dd["mes"] = pd.to_datetime(dd["foto_mes"].astype(str), format="%Y%m")
+        dd["modelo"] = dd["modelo"].map(nm)
         b.plotly_chart(px.bar(dd, x="mes", y="Δ meseta", color="modelo", barmode="group",
                               title="Diferencia de cada retador contra el entregado (M)"), width="stretch")
     if len(G):
         g = con_ic(G[G["modelo"].isin([CHAMP, "base_simple"])], P)
+        g = g.assign(modelo=g["modelo"].map(nm))
         a, b = st.columns(2)
         fig = px.line(g, x="meses_desde_entrenamiento", y="d_meseta", color="modelo", markers=True,
-                      **barras_ic(g, "d_meseta"), title=f"Degradación: meseta contra '{REF}' (reentrena cada mes, IC 90 %)")
+                      **barras_ic(g, "d_meseta"), title=f"Degradación: meseta contra «{nm(REF)}» (IC 90 %)")
         fig.add_hline(y=0, line_dash="dot")
         fig.add_hline(y=-5, line_dash="dash", line_color="red", annotation_text="umbral: reentrenar si 2 meses seguidos")
         a.plotly_chart(fig, width="stretch")
-        En = P.get("ensamble", pd.DataFrame())
-        if len(En):
-            b.plotly_chart(px.bar(En, x="mes", y="aporte", color="modelo", barmode="group",
-                                  title="Aporte de cada modelo al ensamble (M)"), width="stretch")
 
 # ------------------------------------------------------------------ datos
 with t3:
@@ -186,7 +185,7 @@ with t3:
         fig = px.bar(d, x="importancia", y="variable", color="estado", orientation="h",
                      category_orders={"variable": list(d["variable"])},
                      color_discrete_map={"estable": "#4c78a8", "con drift": "#f58518", "rota": "#e45756"},
-                     title=f"Top 20 variables del campeón y su estado en {nombre_mes(m)}")
+                     title=f"Top 20 variables de «{nm(CHAMP)}» y su estado en {nombre_mes(m)}")
         a, b = st.columns([3, 1])
         a.plotly_chart(fig.update_layout(height=560).update_yaxes(dtick=1, title=""), width="stretch")
         b.metric("Importancia en variables rotas o con drift", f"{d.loc[d['estado'] != 'estable', 'importancia'].sum() / d['importancia'].sum():.0%}",
@@ -289,7 +288,8 @@ with t_salud:
         if e:   # IC sólo en el modelo entregado, para no tapar el gráfico
             fig.update_traces(selector=dict(name=CHAMP),
                               error_y=dict(type="data", array=e["error_y"].tolist(), arrayminus=e["error_y_minus"].tolist()))
-        fig.update_layout(title=f"AUC por mes y por modelo (IC 90 % de {CHAMP})")
+        fig.update_layout(title=f"AUC por mes y por modelo (IC 90 % de «{nm(CHAMP)}»)")
+        fig.for_each_trace(lambda t: t.update(name=nm(t.name)))
         fig.update_layout(yaxis_title="AUC", xaxis_title="", yaxis_tickformat=".3f", legend_title="", separators=",.")
         a.plotly_chart(fig, width="stretch")
         if len(dg):
@@ -322,3 +322,106 @@ with t_rep:
                            file_name=f"reporte_{mr}.md")
         with st.container(border=True):
             st.markdown(txt)
+
+# ------------------------------------------------------------------ flujo de decisión de cada mes
+with t_flujo:
+    st.markdown("Qué hace el pipeline con cada archivo mensual y qué camino toma en cada caso. "
+                "Rombos = preguntas; verde = lo que se entrega; naranja = avisos; rojo = acción manual.")
+    nP, nR, nH, nS, nT = (nm("divf"), nm("respaldo_divf"), nm("campeon"), nm("base_simple"), nm("reentrena"))
+    st.graphviz_chart(f"""
+digraph G {{
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f6f8", color="#9aa5b1", fontname="Helvetica", fontsize=11];
+  edge  [color="#7b8794", fontname="Helvetica", fontsize=10];
+
+  llega   [label="Llega AAAAMM.csv a produccion/input/"];
+  nombre  [shape=diamond, fillcolor="#e8eefc", label="¿Se llama AAAAMM.csv?"];
+  ignora  [fillcolor="#fdebd0", label="Se ignora y avisa"];
+  hecho   [shape=diamond, fillcolor="#e8eefc", label="¿Ya se procesó?"];
+  saltea  [fillcolor="#fdebd0", label="Se saltea\n(salvo --force --mes)"];
+  forma   [label="Chequea la forma: columnas, tipos,\nduplicados, clientes sin ID"];
+  sigue   [shape=diamond, fillcolor="#e8eefc", label="¿Es el mes siguiente?"];
+  falta   [fillcolor="#fdebd0", label="Aviso: falta un mes\n(se procesa igual)"];
+  rotas   [label="Detecta variables rotas\ny las que dependen de ellas"];
+  hay     [shape=diamond, fillcolor="#e8eefc", label="¿Hay variables rotas?"];
+  arr     [label="En los modelos congelados, las rotas\ntoman el valor del mes anterior"];
+  peso    [shape=diamond, fillcolor="#e8eefc", label="¿Pesan ≥ 10 % de\nla importancia?"];
+  normal  [label="Puntúan los modelos del catálogo:\n{nP}\n{nH}\n{nS}\n+ {nT} (3 semillas)"];
+  conting [fillcolor="#fdebd0", label="Contingencia: puntúa el catálogo,\nentrena {nR}\n(3 semillas, ~7 min);\n{nT} no corre"];
+  entP    [fillcolor="#d5f5e3", color="#27ae60", label="Se entrega\n{nP}"];
+  entR    [fillcolor="#d5f5e3", color="#27ae60", label="Se entrega\n{nR}"];
+  lista   [label="Ordena por riesgo · enviar = 3,5 % de la cartera\nurgentes = 20 % más riesgoso de la lista"];
+  salida  [fillcolor="#d5f5e3", color="#27ae60", label="Escribe output/churn_AAAAMM.csv"];
+  clase   [shape=diamond, fillcolor="#e8eefc", label="¿Ya se conoce la clase\nde M−2?"];
+  eval    [label="Ganancia real, AUC e IC 90 %\nde cada modelo en M−2"];
+  sincl   [label="Solo métricas sin clase:\ndrift, estabilidad, BAJA+1 de M−1"];
+  deter   [shape=diamond, fillcolor="#e8eefc", label="¿Principal < reentrenado − 5 M\ndos meses seguidos?"];
+  reent   [fillcolor="#fadbd8", color="#c0392b", label="Alerta: reentrenar el catálogo\n(acción manual)"];
+  monit   [label="Monitoreo: alertas, tableros\ny reporte_AAAAMM.md"];
+  tiempo  [shape=diamond, fillcolor="#e8eefc", label="¿Tardó más de 12 min?"];
+  avt     [fillcolor="#fdebd0", label="Aviso de tiempo\n(límite 15 min)"];
+  fin     [label="Mueve el CSV a input_procesados/"];
+
+  llega -> nombre;
+  nombre -> ignora [label="no"];  nombre -> hecho [label="sí"];
+  hecho -> saltea [label="sí"];   hecho -> forma [label="no"];
+  forma -> sigue;
+  sigue -> falta [label="no"];    sigue -> rotas [label="sí"];  falta -> rotas;
+  rotas -> hay;
+  hay -> normal [label="no"];     hay -> arr [label="sí"];
+  arr -> peso;
+  peso -> normal [label="no"];    peso -> conting [label="sí"];
+  normal -> entP;                 conting -> entR;
+  entP -> lista;                  entR -> lista;
+  lista -> salida -> clase;
+  clase -> eval [label="sí"];     clase -> sincl [label="no"];
+  eval -> deter;
+  deter -> reent [label="sí"];    deter -> monit [label="no"];
+  reent -> monit;                 sincl -> monit;
+  monit -> tiempo;
+  tiempo -> avt [label="sí"];     tiempo -> fin [label="no"];  avt -> fin;
+}}
+""", width="stretch")
+    st.caption("Fuera del flujo mensual: si cambia el catálogo, se rearma todo con windows\\prueba_completa_2020.bat "
+               "(historia 2019, entrenamiento del catálogo y meses de 2020 de a uno).")
+
+# ------------------------------------------------------------------ glosario
+with t_glos:
+    st.markdown("**Modelos**")
+    st.dataframe(pd.DataFrame([
+        (nm("divf"), "divf", "El que se entrega. LightGBM con la historia del cliente (lags, forma de 6 meses), fechas "
+                             "relativas y eventos «pasó a cero». Entrenado una vez con 2019 y congelado."),
+        (nm("respaldo_divf"), "respaldo_divf", "Igual al principal pero reentrenado en el mes sin las variables rotas. "
+                                               "Se entrega solo en contingencia."),
+        (nm("campeon"), "campeon / H1", "El campeón anterior: historia del cliente sin fechas ni árboles grandes. Retador."),
+        (nm("reentrena"), "reentrena", "Se reentrena cada mes con los 3 últimos meses. Retador y vara para medir el deterioro."),
+        (nm("base_simple"), "base_simple", "Solo las variables del mes, sin historia. Muestra cuánto aporta la historia."),
+    ], columns=["Nombre", "Identificador interno", "Qué es"]), hide_index=True, width="stretch")
+    st.markdown("**Términos**")
+    st.dataframe(pd.DataFrame([
+        ("BAJA+1", "Cliente que está en M y ya no está en M+1: se va el mes que viene."),
+        ("BAJA+2", "Cliente que está en M+1 y no en M+2. Es el objetivo: queda un mes para retenerlo."),
+        ("CONTINUA", "Cliente que sigue en M+2."),
+        ("M−2", "La clase BAJA+2 de un mes se conoce dos meses después. Por eso cada mes se evalúa el de dos meses atrás."),
+        ("Miembro", "Cada modelo interno del ensamble: «base» aprende BAJA+2 y «baja12» aprende cualquier baja."),
+        ("Semilla / semillerío", "Cada repetición con distinto azar (10). El puntaje final promedia los rankings de todas."),
+        ("Catálogo", "Los modelos entrenados una sola vez con 2019 y guardados en state/modelos."),
+        ("Retador", "Modelo que se evalúa todos los meses pero no se entrega; sirve de comparación."),
+        ("K", "Cantidad de clientes a contactar: 3,5 % de la cartera del mes."),
+        ("Urgentes", "El 20 % de la lista con más riesgo según el miembro baja12: llamarlos primero."),
+        ("Ganancia", "1.072.500 por cada BAJA+2 contactada − 27.500 por cada contactado que no lo era."),
+        ("Ganancia óptima", "La mejor ganancia posible con el mismo ranking, eligiendo el K ideal a posteriori."),
+        ("Eficiencia", "Ganancia real / ganancia óptima: si el corte K quedó bien puesto."),
+        ("Meseta", "Ganancia media con K entre 2,5 % y 4,5 % de la cartera; más estable que un K puntual."),
+        ("AUC", "Probabilidad de que un cliente que se fue tenga más riesgo que uno que se quedó (1 = perfecto, 0,5 = azar)."),
+        ("Cobertura", "BAJA+2 contactadas / BAJA+2 del mes."),
+        ("Precisión", "BAJA+2 contactadas / contactados. Con más de 2,5 % el contacto ya paga."),
+        ("Deterioro", "Ganancia del principal menos la del reentrenado cada mes. Debajo de −5 M dos meses seguidos: reentrenar."),
+        ("Variable rota", "Constante en el mes, o casi toda en cero o vacía cuando antes no lo estaba."),
+        ("Peso de las rotas", "Parte de la importancia del modelo que depende de las variables rotas."),
+        ("Contingencia", "Mes con rotas que pesan ≥ 10 %: se entrega el respaldo."),
+        ("Drift / PSI", "Cambio de distribución de una variable contra el entrenamiento. PSI > 0,25 = cambio grande."),
+        ("IC 90 %", "Intervalo de confianza por bootstrap de clientes: cuánto podría variar el resultado con otros clientes."),
+        ("Política en sombra", "Otra regla de K que se calcula pero no se entrega, para comparar."),
+        ("Calentamiento", "201912 procesado como si fuera producción, para tener historia de puntajes."),
+    ], columns=["Término", "Significado"]), hide_index=True, width="stretch")

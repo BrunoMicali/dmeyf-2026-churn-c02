@@ -17,6 +17,12 @@ B = cfg["business"]
 CHAMP = cfg["champion"]
 REF = next((n for n, v in cfg["models"].items() if v.get("reentrena")), None)
 Q = cfg["quality"]
+NOMBRES = cfg.get("nombres", {}) or {}
+
+
+def nm(x) -> str:
+    """Nombre descriptivo de un modelo (config `nombres`); el identificador interno si no tiene."""
+    return NOMBRES.get(x, x)
 
 
 def rd(rel: str) -> pd.DataFrame:

@@ -346,24 +346,28 @@ def build_report(ctx, m: int, T: dict | None = None) -> Path:
     H = _hist(ctx)
     h = H.filter(pl.col(MONTH) == m).row(0, named=True) if H.filter(pl.col(MONTH) == m).height else {}
     R = pl.read_parquet(ctx.state / "results.parquet") if (ctx.state / "results.parquet").exists() else pl.DataFrame()
-    champ = ctx.cfg["champion"]
+    noms = ctx.cfg.get("nombres", {}) or {}
+    nm = lambda x: f"{noms[x]} ({x})" if x in noms else x
     L = [f"# Reporte del mes {m}", "",
-         f"- Modelo entregado: **{entregado(ctx, m, H)}** · clientes a contactar: **{h.get('K', 0):,}** de {h.get('clientes', 0):,}",
+         f"- Modelo entregado: **{nm(entregado(ctx, m, H))}** · clientes a contactar: **{h.get('K', 0):,}** de {h.get('clientes', 0):,}",
          f"- Tiempo del ciclo: {h.get('segundos_total', 0):.0f} s · variables rotas: {h.get('rotas', 0)} · con drift: {h.get('vars_drift', 0)}"
          f" · cambio en la distribución del puntaje (PSI): {h.get('psi_puntaje', float('nan')):.3f}", ""]
     al = [x for x in str(h.get("alertas") or "").split(" | ") if x]
     L += ["## Alertas", ""] + ([f"- {x}" for x in al] or ["- Sin alertas"]) + [""]
-    if R.height:
-        me = R[MONTH].max()
+    evaluables = R.filter(pl.col(MONTH) <= add_months(m, -2)) if R.height else R
+    if evaluables.height:   # el resultado real que se conoce al procesar m: el de m-2 (o el último anterior)
+        me = evaluables[MONTH].max()
+        ent_me = entregado(ctx, me, H)
         rr = R.filter(pl.col(MONTH) == me).sort("ganancia", descending=True)
         L += [f"## Último resultado real ({me}, conocido ahora)", "",
               "| modelo | ganancia (M) | óptima (M) | eficiencia | cobertura | precisión | AUC |", "|---|---|---|---|---|---|---|"]
         for r in rr.iter_rows(named=True):
-            mk = " (entregado)" if r["modelo"] == champ else ""
-            L.append(f"| {r['modelo']}{mk} | {r['ganancia']:.1f} | {r['ganancia_optima']:.1f} | "
+            mk = " · entregado" if r["modelo"] == ent_me else ""
+            L.append(f"| {nm(r['modelo'])}{mk} | {r['ganancia']:.1f} | {r['ganancia_optima']:.1f} | "
                      f"{r['ganancia'] / r['ganancia_optima']:.0%} | {r['recall']:.0%} | {r['precision']:.1%} | {r['auc']:.3f} |")
         L.append("")
     te = T.get("temprana")
+    te = te.filter(pl.col(MONTH) <= add_months(m, -1)) if te is not None and te.height else te
     if te is not None and te.height:
         t = te.sort(MONTH).tail(1).row(0, named=True)
         L += [f"## Evaluación temprana ({t[MONTH]})", "",
