@@ -74,6 +74,7 @@ business:                           # CONFIRMAR con la cátedra
   gain: 1072500
   cost: 27500
   k_range: [4000, 15000]
+  urgentes_frac: 0.2                # 'inminente' = 20 % de la lista con más riesgo del miembro baja12 (llamar primero)
   k_frac: 0.035                     # K = 3,5 % de la cartera. Elegido con 2019 (grilla 2-5,5 %); en 2020 +47 M vs 1,25·K0
   k0_mult: 1.25                     # regla anterior (queda como política en sombra)
   prob_threshold: 0.025

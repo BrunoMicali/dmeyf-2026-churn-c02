@@ -418,6 +418,21 @@ def broken_weight(ctx: Ctx, rotas: list[str]) -> float:
     return float(sum(_IMP_CACHE[key].get(v, 0.0) for v in rotas))
 
 
+
+def urgencia(df: pl.DataFrame, pos: np.ndarray, k: int, frac: float = 0.2) -> np.ndarray | None:
+    """'inminente' para el `frac` de la lista con mayor riesgo del miembro baja12 (cualquier baja cercana), 'normal' para
+    el resto de la lista, '' fuera de ella. Validado en 202003-202004: entre los inminentes se van al mes siguiente
+    11-15 % (contra 1-3 % del resto de la lista) y a dos meses 14-15 % (contra ~3 %)."""
+    col = "r_baja1" if "r_baja1" in df.columns else ("r_baja12" if "r_baja12" in df.columns else None)
+    if col is None:
+        return None
+    r = df[col].to_numpy()
+    env = pos <= k
+    if not env.any():
+        return np.full(len(r), "", dtype=object)
+    cut = np.quantile(r[env], 1 - frac)
+    return np.where(env & (r >= cut), "inminente", np.where(env, "normal", "")).astype(object)
+
 def write_output(ctx: Ctx, m: int) -> dict:
     b, beta = ctx.cfg["business"], ctx.cfg["train"]["undersample"]
     champ, aviso = delivered_model(ctx, m)
@@ -449,10 +464,9 @@ def write_output(ctx: Ctx, m: int) -> dict:
         (pl.col("probabilidad") * b["gain"] - (1 - pl.col("probabilidad")) * b["cost"]).round(0).alias("ganancia_esperada"),
         pl.when(pl.col("posicion") <= k).then(pl.lit("enviar"))
           .when(pl.col("posicion") <= 2 * k).then(pl.lit("vigilar")).otherwise(pl.lit("resto")).alias("segmento"))
-    if "r_baja1" in df.columns:   # riesgo de irse YA (el mes que viene): el estímulo puede llegar tarde
-        r1 = df["r_baja1"].to_numpy()
-        out = out.with_columns(pl.Series("urgencia", np.where((pos <= k) & (r1 >= np.quantile(r1, 0.99)), "inminente",
-                                                           np.where(pos <= k, "normal", ""))))
+    urg = urgencia(df, pos, k, b.get("urgentes_frac", 0.2))
+    if urg is not None:   # los primeros a llamar: más riesgo de irse ya (el mes que viene) y también a dos meses
+        out = out.with_columns(pl.Series("urgencia", urg))
     hc = score_history_cols(ctx, m)
     if hc is not None:
         out = out.join(hc, on=ID, how="left").with_columns(
