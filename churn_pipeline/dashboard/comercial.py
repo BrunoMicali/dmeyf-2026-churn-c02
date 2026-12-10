@@ -11,7 +11,7 @@ import plotly.express as px
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _comun import B, OUT, cargar, entregado, nombre_mes  # noqa: E402
+from _comun import B, CHAMP, OUT, cargar, entregado, nombre_mes  # noqa: E402
 
 st.set_page_config(page_title="Retención · tablero comercial", layout="wide")
 H, R, P = cargar()
@@ -77,8 +77,14 @@ u_ = (env["urgencia"] == "inminente") if "urgencia" in env else pd.Series(False,
 p_ = (env["meses_en_top_6m"].fillna(0) >= 3) if "meses_en_top_6m" in env else pd.Series(False, index=env.index)
 prior = pd.DataFrame({"prioridad": ["1. Urgentes", "2. En riesgo hace 3+ meses", "3. Resto de la lista"],
                       "clientes": [int(u_.sum()), int((p_ & ~u_).sum()), int((~u_ & ~p_).sum())]})
-b.plotly_chart(px.pie(prior, names="prioridad", values="clientes", hole=0.5, title="Cómo priorizar la lista")
-               .update_traces(sort=False), width="stretch")
+prior["lista"] = f"Lista de {nombre_mes(m)}"
+fig = px.bar(prior, x="lista", y="clientes", color="prioridad", text="clientes", title="Cómo priorizar la lista",
+             color_discrete_sequence=["#c0392b", "#e67e22", "#95a5a6"],
+             category_orders={"prioridad": prior["prioridad"].tolist()})
+fig.update_traces(texttemplate="%{y:,}", textposition="inside")
+fig.update_layout(barmode="stack", xaxis_title="", yaxis_title="clientes", legend_title="", height=380,
+                  legend=dict(orientation="h", y=-0.15), separators=",.")
+b.plotly_chart(fig, width="stretch")
 cols = [x for x in ["numero_de_cliente", "posicion", "probabilidad", "urgencia", "meses_en_top_6m", "perfil_desc",
                     "cliente_antiguedad", "cliente_edad"] if x in env]
 st.download_button(f"Descargar la lista de {nombre_mes(m)} ({len(env):,}".replace(",", ".") + " clientes, ordenada por riesgo)",
@@ -145,3 +151,66 @@ else:
         st.markdown("**De los contactados, cuántos se iban según su historia:** " + " · ".join(
             f"{k}: **{v:.1%}**" for k, v in g.sort_values().items()) + f" (con más de {B['prob_threshold']:.1%} la "
             "llamada ya paga).")
+
+# ------------------------------------------------------------------ 4. salud del modelo
+st.header("4. Salud del modelo: AUC y deterioro")
+st.caption("El modelo se entrenó una sola vez con 2019. Acá se mira si con el paso de los meses pierde capacidad de "
+           "ordenar a los clientes (AUC) o queda atrás de un modelo que se reentrena todos los meses con datos nuevos.")
+Dg = P.get("degradacion", pd.DataFrame())
+if R.empty:
+    st.info("Todavía no hay campañas con resultado.")
+else:
+    Ra = R[~R["modelo"].str.startswith("respaldo")].sort_values("foto_mes").copy()
+    Ra["Mes"] = Ra["foto_mes"].map(nombre_mes)
+    ch = Ra[Ra["modelo"] == CHAMP].reset_index(drop=True)
+    dg = Dg[Dg["modelo"] == CHAMP].sort_values("foto_mes").reset_index(drop=True) if len(Dg) else pd.DataFrame()
+    auc_u = float(ch["auc"].iloc[-1]) if len(ch) else None
+    auc_ini = float(ch["auc"].head(3).mean()) if len(ch) else None
+    c = st.columns(4)
+    if auc_u is not None:
+        c[0].metric(f"AUC de {nombre_mes(ch['foto_mes'].iloc[-1])}", f"{auc_u:.3f}",
+                    delta=f"{auc_u - auc_ini:+.3f} vs primeros meses", delta_color="normal",
+                    help="Probabilidad de que un cliente que se fue tenga más riesgo que uno que se quedó (1 = perfecto, "
+                         "0,5 = azar)")
+    if len(dg):
+        u = dg.iloc[-1]
+        c[1].metric("Ventaja contra reentrenar", f"{u['d_meseta']:+.1f} M",
+                    help="Ganancia del modelo entregado menos la de un modelo que se reentrena cada mes. "
+                         "Si se vuelve negativa por debajo de -5 M dos meses seguidos, conviene reentrenar el catálogo")
+        c[2].metric("Eficiencia", f"{u['eficiencia']:.0%}",
+                    help="Ganancia obtenida sobre la mejor posible con ese mismo ranking")
+        c[3].metric("Meses desde el entrenamiento", int(u["meses_desde_entrenamiento"]))
+        neg = (dg["d_meseta"] < -5).astype(int)
+        dos = bool(len(neg) >= 2 and neg.iloc[-1] and neg.iloc[-2])
+        cae_auc = auc_u is not None and auc_u < auc_ini - 0.01
+        if dos:
+            st.error("Deterioro: el modelo quedó más de 5 M por debajo del reentrenado dos meses seguidos. "
+                     "Conviene reentrenar el catálogo.")
+        elif cae_auc or neg.iloc[-1]:
+            motivo = []
+            if cae_auc:
+                motivo.append(f"el AUC bajó {auc_ini - auc_u:.3f} contra los primeros meses")
+            if neg.iloc[-1]:
+                motivo.append("quedó más de 5 M por debajo del reentrenado")
+            st.warning(f"Señal de deterioro: {' y '.join(motivo)}. Vigilar el próximo mes; "
+                       "se recomienda reentrenar si se repite.")
+        else:
+            st.success("Sin deterioro: el modelo congelado sigue ordenando igual de bien y le gana al reentrenado.")
+    a, b = st.columns(2)
+    fig = px.line(Ra, x="Mes", y="auc", color="modelo", markers=True, title="AUC por mes y por modelo",
+                  category_orders={"Mes": ch["Mes"].tolist()})
+    fig.for_each_trace(lambda t: t.update(line_width=4) if t.name == CHAMP else t.update(line_width=1.5, opacity=0.6))
+    fig.update_layout(yaxis_title="AUC", xaxis_title="", yaxis_tickformat=".3f", legend_title="", separators=",.")
+    a.plotly_chart(fig, width="stretch")
+    if len(dg):
+        dg["Meses desde el entrenamiento"] = dg["meses_desde_entrenamiento"].astype(str) + " (" + dg["foto_mes"].map(nombre_mes) + ")"
+        dg["color"] = np.where(dg["d_meseta"] >= 0, "le gana", "pierde")
+        fig = px.bar(dg, x="Meses desde el entrenamiento", y="d_meseta", color="color", text_auto=".1f",
+                     color_discrete_map={"le gana": "#27ae60", "pierde": "#c0392b"},
+                     title="Deterioro: ventaja contra un modelo reentrenado cada mes (M)")
+        fig.add_hline(y=-5, line_dash="dash", line_color="#c0392b", annotation_text="umbral de reentrenamiento (-5 M)")
+        fig.update_layout(yaxis_title="M por mes", xaxis_title="meses desde el entrenamiento", showlegend=False,
+                          separators=",.")
+        b.plotly_chart(fig, width="stretch")
+    st.caption("La campaña de feb 2020 (bajas de abril, cuarentena) gana poco para todos los modelos porque se fueron muchos menos clientes; "
+               "por eso el deterioro se mide contra el modelo reentrenado del mismo mes y no contra la ganancia absoluta.")
