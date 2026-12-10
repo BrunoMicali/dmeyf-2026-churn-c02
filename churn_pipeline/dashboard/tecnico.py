@@ -20,9 +20,25 @@ H, R, P = cargar()
 if H.empty:
     st.warning("Sin meses procesados.")
     st.stop()
+# ---- mes a ver: por defecto el último; al elegir uno anterior, se muestra lo que se sabía al procesarlo
+meses_h = [int(x) for x in H.loc[H["fase"].fillna("") != "historia", "foto_mes"]] if "fase" in H else [int(x) for x in H["foto_mes"]]
+meses_h = meses_h or [int(H["foto_mes"].iloc[-1])]
+m = st.sidebar.selectbox("Mes", meses_h[::-1], format_func=nombre_mes, key="mes_tablero",
+                         help="Muestra el tablero como estaba al procesar ese mes: sólo los resultados ya conocidos entonces")
+
+
+def _ym(a: int, k: int) -> int:
+    y, mm = divmod(a // 100 * 12 + a % 100 - 1 + k, 12)
+    return y * 100 + mm + 1
+
+
+_EVAL = {"degradacion", "ic", "calibracion", "segmentos", "errores", "curvas", "trayectoria", "ensamble"}
+H = H[H["foto_mes"] <= m]
+R = R[R["foto_mes"] <= _ym(m, -2)] if len(R) else R
+P = {k: (v[v["foto_mes"] <= (_ym(m, -2) if k in _EVAL else _ym(m, -1) if k == "temprana" else m)]
+         if len(v) and "foto_mes" in v else v) for k, v in P.items()}
 RE = con_ic(entregado(R, P), P)
 last = H.iloc[-1]
-m = int(last["foto_mes"])
 E = P.get("entregas", pd.DataFrame())
 G = P.get("degradacion", pd.DataFrame())
 Te, Es = P.get("temprana", pd.DataFrame()), P.get("estabilidad", pd.DataFrame())
