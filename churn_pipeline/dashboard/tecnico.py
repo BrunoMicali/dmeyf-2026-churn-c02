@@ -61,7 +61,7 @@ if len(R):
             rach = max(rach, n_)
 rows = [
     ("Datos", "Variables rotas en el mes", int(last.get("rotas") or 0), estado(last.get("rotas") or 0, 0, 10),
-     "0 · >10 activa la contingencia"),
+     "0 · la contingencia depende del peso (≥ 10 % de la importancia)"),
     ("Datos", "Variables con drift (PSI > 0,25)", int(last.get("vars_drift") or 0), estado(last.get("vars_drift") or 0, Q["max_vars_drift"], 40),
      f"≤ {Q['max_vars_drift']}"),
     ("Datos", "Cambio del puntaje vs mes anterior (PSI)", round(float(last.get("psi_puntaje") or 0), 3),
@@ -181,7 +181,7 @@ with t3:
         b.plotly_chart(fig, width="stretch")
     I = P.get("importancia", pd.DataFrame())
     if len(I):
-        d = I[I["modelo"] == "campeon" if "campeon" in set(I["modelo"]) else I["modelo"] == I["modelo"].iloc[0]].head(20).copy()
+        d = I[I["modelo"] == CHAMP if CHAMP in set(I["modelo"]) else I["modelo"] == I["modelo"].iloc[0]].head(20).copy()
         d["estado"] = np.where(d["rota_ultimo_mes"], "rota", np.where(d["psi_ultimo_mes"].fillna(0) > Q["psi_alert"], "con drift", "estable"))
         fig = px.bar(d, x="importancia", y="variable", color="estado", orientation="h",
                      category_orders={"variable": list(d["variable"])},
