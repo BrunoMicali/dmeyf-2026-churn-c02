@@ -28,11 +28,13 @@ models:
   # (1.017 con K 3,5 % vs 990 del ensamble anterior); 2020 (confirmación, 3 meses de ventana): 1.247 vs 1.183.
   base_simple: {n_train: 3, seeds: 10, members: [base], lags: [], dominio: false}   # referencia: LightGBM sólo con las variables del mes
   # retador: el pipeline v1 (reentrena cada mes con los 3 últimos meses y sin las variables rotas del mes).
-  reentrena: {n_train: 3, seeds: 10, members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, reentrena: true}
+  # 3 semillas y no corre en el mes de contingencia: con 10 tardaba 450 s y 202006 llegaba a 1.220 s (límite 900).
+  reentrena: {n_train: 3, seeds: 3, omitir_en_contingencia: true, members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, reentrena: true}
   # respaldo (opción a): divf con la MISMA ventana larga del catálogo, reentrenado en el mes sin las variables rotas.
   # Sólo se entrena el mes en que se activa la contingencia. Estrés v2 (scripts/estres2_eval.py): gana a la opción b
   # (divf móvil de 3 meses) en 9/10 roturas, ~+5 M por mes en promedio.
-  respaldo_divf: {n_train: 3, seeds: 5,   members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, fechas: true, params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}, reentrena: true, ventana_catalogo: true, solo_contingencia: true}
+  # 3 semillas: con 5 tardó 701 s en 202006 (Windows, 14 hilos); con 3, ~420 s y el mes entra en ~11 min.
+  respaldo_divf: {n_train: 3, seeds: 3,   members: [base, baja12], lags: [1, 2], dominio: false, hist6: {n: 6, vars: 30}, fechas: true, params: {num_leaves: 127, learning_rate: 0.03, min_data_in_leaf: 300, feature_fraction: 0.5, bagging_fraction: 0.8}, reentrena: true, ventana_catalogo: true, solo_contingencia: true}
 
 adapt:
   drop_broken: true                 # el retador que reentrena se entrena sin las variables rotas del mes

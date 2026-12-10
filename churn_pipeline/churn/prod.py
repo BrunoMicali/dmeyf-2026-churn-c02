@@ -264,6 +264,7 @@ def model_variant(ctx: Ctx, name: str) -> dict:
     cat = ctx.cfg["catalogo"]
     if v.pop("reentrena", False):
         v.pop("solo_contingencia", None)
+        v.pop("omitir_en_contingencia", None)
         if v.pop("ventana_catalogo", False):   # respaldo: misma ventana larga del catálogo, reentrenado en el mes sin las rotas
             v.update(train_fijo=cat["train"], inter_fijo=cat.get("inter", []))
         return v
@@ -780,6 +781,8 @@ def process(ctx: Ctx, m: int, src: Path | None, deadline: float, quiet_history: 
                     continue
                 if ctx.cfg["models"][name].get("solo_contingencia") and not contingencia_activa(ctx, m)[0]:
                     continue   # el respaldo sólo se entrena el mes en que la contingencia se activa (ahorra tiempo)
+                if ctx.cfg["models"][name].get("omitir_en_contingencia") and contingencia_activa(ctx, m)[0]:
+                    continue   # retador caro: no corre el mes de contingencia, para que el respaldo entre en 15 minutos
                 if time.time() > deadline:
                     log(f"pausa en {m} antes del modelo '{name}'")
                     return False
@@ -1009,7 +1012,8 @@ def run(ctx: Ctx, deadline: float, force: bool = False, quiet: bool = False, onl
             log(f"ATENCIÓN: {f.name} no es el mes siguiente a {last}; se procesa igual")
         log(f"procesando {f.name}")
         t0 = time.perf_counter()
-        t_copia = f.stat().st_mtime if not force else time.time()   # cuándo se copió el archivo a input/ (la consigna mide desde ahí)
+        t_copia = max(f.stat().st_mtime, f.stat().st_ctime) if not force else time.time()   # Windows: copy conserva la fecha de modificación; ctime = creación de la copia
+        #   # cuándo se copió el archivo a input/ (la consigna mide desde ahí)
         if not process(ctx, m, f, deadline):
             return
         hf = ctx.state / "history.parquet"
