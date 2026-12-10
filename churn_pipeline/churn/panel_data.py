@@ -78,6 +78,56 @@ def _k(H: pl.DataFrame, m: int, n: int) -> int | None:
     return int(r["K"][0]) if r.height and r["K"][0] is not None else None
 
 
+
+def _ic(ctx, R: pl.DataFrame, G: float, C: float, spec, B: int = 300, nivel: float = 0.90) -> pl.DataFrame:
+    """Intervalos de confianza por bootstrap de CLIENTES (pesos Poisson(1), los mismos para todos los modelos del mes):
+    cuánto podría variar la ganancia, la meseta y el AUC de cada modelo si el mes hubiera tenido otros clientes con el
+    mismo comportamiento. Con los mismos pesos sale también el IC pareado de la diferencia contra el modelo que
+    reentrena (deterioro). No es la variación entre semillas: producción no guarda las semillas por separado."""
+    from .utils import meseta_bounds
+    ref = next((n for n, v in ctx.cfg["models"].items() if v.get("reentrena")), None)
+    a = (1 - nivel) / 2
+    rows = []
+    for m in sorted(R[MONTH].unique().to_list()):
+        Rm = R.filter(pl.col(MONTH) == m)
+        rng = np.random.default_rng(m)
+        W = None
+        mes_vals = {}
+        for r in Rm.iter_rows(named=True):
+            d = _mes(ctx, m, r["modelo"])
+            if d is None or not d["labeled"]:
+                continue
+            n, y, o = d["n"], d["y2"], d["o"]
+            if W is None:
+                W = rng.poisson(1.0, size=(B, n)).astype(np.float32)
+            lo, hi = meseta_bounds(n, spec)
+            k = int(r["K"])
+            top = o[:max(hi, k)]
+            v = np.where(y[top], G, -C).astype(np.float64)
+            cv = np.cumsum(W[:, top] * v, axis=1) / 1e6
+            gan, mes = cv[:, k - 1], cv[:, lo - 1:hi].mean(axis=1)
+            # AUC ponderado (Mann-Whitney): en orden creciente de puntaje, negativos acumulados antes de cada positivo
+            asc = o[::-1]
+            ya = y[asc]
+            aucs = np.empty(B)
+            for i in range(0, B, 50):
+                w = W[i:i + 50][:, asc].astype(np.float64)
+                neg = np.cumsum(w * ~ya, axis=1) - w * ~ya
+                wp = (w * ya).sum(axis=1)
+                aucs[i:i + 50] = (w * ya * neg).sum(axis=1) / (wp * (w * ~ya).sum(axis=1))
+            mes_vals[r["modelo"]] = mes
+            q = lambda x: (float(np.quantile(x, a)), float(np.quantile(x, 1 - a)))
+            (g0, g1), (m0, m1), (a0, a1) = q(gan), q(mes), q(aucs)
+            rows.append({MONTH: m, "modelo": r["modelo"], "ganancia_lo": g0, "ganancia_hi": g1, "meseta_lo": m0,
+                         "meseta_hi": m1, "auc_lo": a0, "auc_hi": a1, "d_meseta_lo": None, "d_meseta_hi": None})
+        if ref in mes_vals:
+            for row in rows:
+                if row[MONTH] == m and row["modelo"] in mes_vals and row["modelo"] != ref:
+                    dif = mes_vals[row["modelo"]] - mes_vals[ref]
+                    row["d_meseta_lo"], row["d_meseta_hi"] = float(np.quantile(dif, a)), float(np.quantile(dif, 1 - a))
+    return pl.DataFrame(rows, schema_overrides={"d_meseta_lo": pl.Float64, "d_meseta_hi": pl.Float64}) if rows else pl.DataFrame()
+
+
 def build_all(ctx, verbose: bool = False) -> dict:
     from .prod import segment_of, read_broken, catalog_models
     out = ctx.state / "panel"
@@ -221,6 +271,12 @@ def build_all(ctx, verbose: bool = False) -> dict:
                         "eficiencia": r["ganancia"] / r["ganancia_optima"] if r["ganancia_optima"] else None,
                         "cobertura": r["recall"]})
     T["degradacion"] = pl.DataFrame(deg)
+    try:   # intervalos de confianza (bootstrap de clientes) para las gráficas de los tableros
+        T["ic"] = _ic(ctx, R, G, C, b.get("meseta")) if R.height else pl.DataFrame()
+    except Exception as e:   # informativo: nunca frena el panel
+        T["ic"] = pl.DataFrame()
+        if verbose:
+            print(f"IC no disponible: {e}")
 
     # ---------------- evaluación temprana (BAJA+1 entre los enviados) y estabilidad
     tem, est = [], []

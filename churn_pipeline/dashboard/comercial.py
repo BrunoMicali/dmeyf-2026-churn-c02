@@ -11,7 +11,7 @@ import plotly.express as px
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _comun import B, CHAMP, OUT, cargar, entregado, nombre_mes  # noqa: E402
+from _comun import B, CHAMP, OUT, barras_ic, cargar, con_ic, entregado, nombre_mes  # noqa: E402
 
 st.set_page_config(page_title="Retención · tablero comercial", layout="wide")
 H, R, P = cargar()
@@ -108,7 +108,9 @@ else:
     d["Mes"] = d["foto_mes"].map(nombre_mes)
     d["% de las bajas alcanzado"] = d["recall"]
     a, b = st.columns(2)
-    a.plotly_chart(px.bar(d, x="Mes", y="ganancia", text_auto=".0f", title="Ganancia por campaña (millones)")
+    d = con_ic(d, P)
+    a.plotly_chart(px.bar(d, x="Mes", y="ganancia", text_auto=".0f", **barras_ic(d, "ganancia"),
+                          title="Ganancia por campaña (millones, con IC 90 %)")
                    .update_layout(yaxis_title="M", xaxis_title=""), width="stretch")
     b.plotly_chart(px.line(d, x="Mes", y="% de las bajas alcanzado", markers=True,
                            title="Qué parte de los clientes que se fueron estaba en la lista")

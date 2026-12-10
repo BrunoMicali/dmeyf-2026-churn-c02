@@ -13,14 +13,14 @@ import plotly.graph_objects as go
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
-from _comun import B, CHAMP, Q, REF, S, cargar, entregado, nombre_mes  # noqa: E402
+from _comun import B, CHAMP, Q, REF, S, barras_ic, cargar, con_ic, entregado, nombre_mes  # noqa: E402
 
 st.set_page_config(page_title="Churn · tablero técnico", layout="wide")
 H, R, P = cargar()
 if H.empty:
     st.warning("Sin meses procesados.")
     st.stop()
-RE = entregado(R, P)
+RE = con_ic(entregado(R, P), P)
 last = H.iloc[-1]
 m = int(last["foto_mes"])
 E = P.get("entregas", pd.DataFrame())
@@ -113,11 +113,18 @@ with t1:
     else:
         a, b = st.columns(2)
         fig = go.Figure()
-        fig.add_bar(x=RE["mes"], y=RE["ganancia"], name="real (K usado)")
+        e = barras_ic(RE, "ganancia")
+        fig.add_bar(x=RE["mes"], y=RE["ganancia"], name="real (K usado)",
+                    error_y=dict(type="data", array=e["error_y"], arrayminus=e["error_y_minus"]) if e else None)
         fig.add_scatter(x=RE["mes"], y=RE["ganancia_optima"], name="óptima", mode="lines+markers")
-        a.plotly_chart(fig.update_layout(title="Ganancia real vs óptima (M) del modelo entregado"), width="stretch")
-        b.plotly_chart(px.line(RE, x="mes", y=["auc", "recall", "precision"], markers=True,
-                               title="AUC, cobertura y precisión (K usado)").update_layout(yaxis_title=""), width="stretch")
+        a.plotly_chart(fig.update_layout(title="Ganancia real (IC 90 %) vs óptima (M) del modelo entregado"), width="stretch")
+        fig = px.line(RE, x="mes", y=["auc", "recall", "precision"], markers=True,
+                      title="AUC (IC 90 %), cobertura y precisión (K usado)").update_layout(yaxis_title="")
+        e = barras_ic(RE, "auc")
+        if e:
+            fig.update_traces(selector=dict(name="auc"),
+                              error_y=dict(type="data", array=e["error_y"], arrayminus=e["error_y_minus"]))
+        b.plotly_chart(fig, width="stretch")
         k = RE[["foto_mes", "clientes", "bajas2", "K", "K_optimo", "ganancia", "ganancia_optima", "ganancia_meseta", "recall",
                 "precision", "auc"]].copy()
         k["eficiencia"] = k["ganancia"] / k["ganancia_optima"]
@@ -150,10 +157,10 @@ with t2:
         b.plotly_chart(px.bar(dd, x="mes", y="Δ meseta", color="modelo", barmode="group",
                               title="Diferencia de cada retador contra el entregado (M)"), width="stretch")
     if len(G):
-        g = G[G["modelo"].isin([CHAMP, "base_simple"])]
+        g = con_ic(G[G["modelo"].isin([CHAMP, "base_simple"])], P)
         a, b = st.columns(2)
         fig = px.line(g, x="meses_desde_entrenamiento", y="d_meseta", color="modelo", markers=True,
-                      title=f"Degradación: meseta contra '{REF}' (reentrena cada mes)")
+                      **barras_ic(g, "d_meseta"), title=f"Degradación: meseta contra '{REF}' (reentrena cada mes, IC 90 %)")
         fig.add_hline(y=0, line_dash="dot")
         fig.add_hline(y=-5, line_dash="dash", line_color="red", annotation_text="umbral: reentrenar si 2 meses seguidos")
         a.plotly_chart(fig, width="stretch")
@@ -238,10 +245,10 @@ with t_salud:
     if R.empty:
         st.info("Todavía no hay campañas con resultado.")
     else:
-        Ra = R[~R["modelo"].str.startswith("respaldo")].sort_values("foto_mes").copy()
+        Ra = con_ic(R[~R["modelo"].str.startswith("respaldo")].sort_values("foto_mes").copy(), P)
         Ra["Mes"] = Ra["foto_mes"].map(nombre_mes)
         ch = Ra[Ra["modelo"] == CHAMP].reset_index(drop=True)
-        dg = Dg[Dg["modelo"] == CHAMP].sort_values("foto_mes").reset_index(drop=True) if len(Dg) else pd.DataFrame()
+        dg = con_ic(Dg[Dg["modelo"] == CHAMP].sort_values("foto_mes").reset_index(drop=True), P) if len(Dg) else pd.DataFrame()
         auc_u = float(ch["auc"].iloc[-1]) if len(ch) else None
         auc_ini = float(ch["auc"].head(3).mean()) if len(ch) else None
         c = st.columns(4)
@@ -278,19 +285,28 @@ with t_salud:
         fig = px.line(Ra, x="Mes", y="auc", color="modelo", markers=True, title="AUC por mes y por modelo",
                       category_orders={"Mes": ch["Mes"].tolist()})
         fig.for_each_trace(lambda t: t.update(line_width=4) if t.name == CHAMP else t.update(line_width=1.5, opacity=0.6))
+        e = barras_ic(Ra[Ra["modelo"] == CHAMP], "auc")
+        if e:   # IC sólo en el modelo entregado, para no tapar el gráfico
+            fig.update_traces(selector=dict(name=CHAMP),
+                              error_y=dict(type="data", array=e["error_y"].tolist(), arrayminus=e["error_y_minus"].tolist()))
+        fig.update_layout(title=f"AUC por mes y por modelo (IC 90 % de {CHAMP})")
         fig.update_layout(yaxis_title="AUC", xaxis_title="", yaxis_tickformat=".3f", legend_title="", separators=",.")
         a.plotly_chart(fig, width="stretch")
         if len(dg):
             dg["Meses desde el entrenamiento"] = dg["meses_desde_entrenamiento"].astype(str) + " (" + dg["foto_mes"].map(nombre_mes) + ")"
             dg["color"] = np.where(dg["d_meseta"] >= 0, "le gana", "pierde")
             fig = px.bar(dg, x="Meses desde el entrenamiento", y="d_meseta", color="color", text_auto=".1f",
-                         color_discrete_map={"le gana": "#27ae60", "pierde": "#c0392b"},
-                         title="Deterioro: ventaja contra un modelo reentrenado cada mes (M)")
+                         color_discrete_map={"le gana": "#27ae60", "pierde": "#c0392b"}, **barras_ic(dg, "d_meseta"),
+                         title="Deterioro: ventaja contra un modelo reentrenado cada mes (M, IC 90 %)")
+            fig.update_traces(textposition="inside", insidetextanchor="start")
             fig.add_hline(y=-5, line_dash="dash", line_color="#c0392b", annotation_text="umbral de reentrenamiento (-5 M)")
             fig.update_layout(yaxis_title="M por mes", xaxis_title="meses desde el entrenamiento", showlegend=False,
                               separators=",.")
             b.plotly_chart(fig, width="stretch")
-        st.caption("La campaña de feb 2020 (bajas de abril, cuarentena) gana poco para todos los modelos porque se fueron muchos menos clientes; "
+        st.caption("Las barras de error son intervalos de confianza del 90 % por bootstrap de clientes: cuánto podría variar "
+               "el resultado si el mes hubiera tenido otros clientes con el mismo comportamiento. El deterioro es "
+               "significativo cuando el intervalo entero queda por debajo de 0.")
+    st.caption("La campaña de feb 2020 (bajas de abril, cuarentena) gana poco para todos los modelos porque se fueron muchos menos clientes; "
                    "por eso el deterioro se mide contra el modelo reentrenado del mismo mes y no contra la ganancia absoluta.")
 
 # ------------------------------------------------------------------ reportes de cada mes

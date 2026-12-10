@@ -55,3 +55,19 @@ def entregado(R: pd.DataFrame, P: dict) -> pd.DataFrame:
     m = E.set_index("foto_mes")["entregado"].to_dict()
     r = R[R.apply(lambda x: x["modelo"] == m.get(x["foto_mes"], CHAMP), axis=1)].copy()
     return r.sort_values("foto_mes")
+
+
+def con_ic(df: pd.DataFrame, P: dict) -> pd.DataFrame:
+    """Agrega los intervalos de confianza del 90 % (bootstrap de clientes, state/panel/ic.parquet) por mes y modelo."""
+    ic = P.get("ic", pd.DataFrame())
+    if df.empty or ic.empty or "modelo" not in df:
+        return df
+    cols = [c for c in ic.columns if c.endswith(("_lo", "_hi"))]
+    return df.merge(ic[["foto_mes", "modelo"] + cols], on=["foto_mes", "modelo"], how="left")
+
+
+def barras_ic(df: pd.DataFrame, col: str) -> dict:
+    """error_y / error_y_minus para plotly a partir de <col>_lo y <col>_hi (vacío si no hay IC)."""
+    if f"{col}_lo" not in df or df[f"{col}_lo"].isna().all():
+        return {}
+    return dict(error_y=(df[f"{col}_hi"] - df[col]).clip(lower=0), error_y_minus=(df[col] - df[f"{col}_lo"]).clip(lower=0))
