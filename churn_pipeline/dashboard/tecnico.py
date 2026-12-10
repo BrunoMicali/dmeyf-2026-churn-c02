@@ -103,7 +103,8 @@ with b:
     for x in al or ["Sin alertas"]:
         (st.error if any(k in x for k in ("contingencia", "rotas", "cayó", "eficiencia")) else st.warning)(x[:300])
 
-t1, t2, t3, t4, t5 = st.tabs(["Rendimiento", "Modelos y degradación", "Datos", "K y calibración", "Operación"])
+t1, t_salud, t2, t3, t4, t5, t_rep = st.tabs(["Rendimiento", "Salud del modelo", "Modelos y degradación", "Datos",
+                                      "K y calibración", "Operación", "Reportes"])
 
 # ------------------------------------------------------------------ rendimiento
 with t1:
@@ -141,7 +142,7 @@ with t2:
                             R.groupby("modelo")["auc"].mean()}).sort_values("meseta media (M)", ascending=False)
         tot.index = [f"{i} (entregado)" if i == CHAMP else i for i in tot.index]
         a, b = st.columns([2, 3])
-        a.markdown("**Campeón vs retadores** (meseta = ganancia media con K entre 8 y 12 mil)")
+        a.markdown("**Campeón vs retadores** (meseta = ganancia media con K entre 2,5 % y 4,5 % de la cartera)")
         a.dataframe(tot.style.format({"meseta media (M)": "{:.1f}", "Δ vs entregado (M/mes)": "{:+.2f}", "AUC medio": "{:.3f}"}),
                     width="stretch")
         dd = dif.reset_index().melt("foto_mes", var_name="modelo", value_name="Δ meseta")
@@ -227,3 +228,81 @@ with t5:
     rp = S / "reportes" / f"reporte_{m}.md"
     if rp.exists():
         st.download_button(f"Descargar reporte de {nombre_mes(m)}", rp.read_text(encoding="utf-8"), file_name=rp.name)
+
+
+# ------------------------------------------------------------------ salud del modelo (AUC y deterioro)
+with t_salud:
+    st.caption("El modelo se entrenó una sola vez con 2019. Acá se mira si con el paso de los meses pierde capacidad de "
+               "ordenar a los clientes (AUC) o queda atrás de un modelo que se reentrena todos los meses con datos nuevos.")
+    Dg = P.get("degradacion", pd.DataFrame())
+    if R.empty:
+        st.info("Todavía no hay campañas con resultado.")
+    else:
+        Ra = R[~R["modelo"].str.startswith("respaldo")].sort_values("foto_mes").copy()
+        Ra["Mes"] = Ra["foto_mes"].map(nombre_mes)
+        ch = Ra[Ra["modelo"] == CHAMP].reset_index(drop=True)
+        dg = Dg[Dg["modelo"] == CHAMP].sort_values("foto_mes").reset_index(drop=True) if len(Dg) else pd.DataFrame()
+        auc_u = float(ch["auc"].iloc[-1]) if len(ch) else None
+        auc_ini = float(ch["auc"].head(3).mean()) if len(ch) else None
+        c = st.columns(4)
+        if auc_u is not None:
+            c[0].metric(f"AUC de {nombre_mes(ch['foto_mes'].iloc[-1])}", f"{auc_u:.3f}",
+                        delta=f"{auc_u - auc_ini:+.3f} vs primeros meses", delta_color="normal",
+                        help="Probabilidad de que un cliente que se fue tenga más riesgo que uno que se quedó (1 = perfecto, "
+                             "0,5 = azar)")
+        if len(dg):
+            u = dg.iloc[-1]
+            c[1].metric("Ventaja contra reentrenar", f"{u['d_meseta']:+.1f} M",
+                        help="Ganancia del modelo entregado menos la de un modelo que se reentrena cada mes. "
+                             "Si se vuelve negativa por debajo de -5 M dos meses seguidos, conviene reentrenar el catálogo")
+            c[2].metric("Eficiencia", f"{u['eficiencia']:.0%}",
+                        help="Ganancia obtenida sobre la mejor posible con ese mismo ranking")
+            c[3].metric("Meses desde el entrenamiento", int(u["meses_desde_entrenamiento"]))
+            neg = (dg["d_meseta"] < -5).astype(int)
+            dos = bool(len(neg) >= 2 and neg.iloc[-1] and neg.iloc[-2])
+            cae_auc = auc_u is not None and auc_u < auc_ini - 0.01
+            if dos:
+                st.error("Deterioro: el modelo quedó más de 5 M por debajo del reentrenado dos meses seguidos. "
+                         "Conviene reentrenar el catálogo.")
+            elif cae_auc or neg.iloc[-1]:
+                motivo = []
+                if cae_auc:
+                    motivo.append(f"el AUC bajó {auc_ini - auc_u:.3f} contra los primeros meses")
+                if neg.iloc[-1]:
+                    motivo.append("quedó más de 5 M por debajo del reentrenado")
+                st.warning(f"Señal de deterioro: {' y '.join(motivo)}. Vigilar el próximo mes; "
+                           "se recomienda reentrenar si se repite.")
+            else:
+                st.success("Sin deterioro: el modelo congelado sigue ordenando igual de bien y le gana al reentrenado.")
+        a, b = st.columns(2)
+        fig = px.line(Ra, x="Mes", y="auc", color="modelo", markers=True, title="AUC por mes y por modelo",
+                      category_orders={"Mes": ch["Mes"].tolist()})
+        fig.for_each_trace(lambda t: t.update(line_width=4) if t.name == CHAMP else t.update(line_width=1.5, opacity=0.6))
+        fig.update_layout(yaxis_title="AUC", xaxis_title="", yaxis_tickformat=".3f", legend_title="", separators=",.")
+        a.plotly_chart(fig, width="stretch")
+        if len(dg):
+            dg["Meses desde el entrenamiento"] = dg["meses_desde_entrenamiento"].astype(str) + " (" + dg["foto_mes"].map(nombre_mes) + ")"
+            dg["color"] = np.where(dg["d_meseta"] >= 0, "le gana", "pierde")
+            fig = px.bar(dg, x="Meses desde el entrenamiento", y="d_meseta", color="color", text_auto=".1f",
+                         color_discrete_map={"le gana": "#27ae60", "pierde": "#c0392b"},
+                         title="Deterioro: ventaja contra un modelo reentrenado cada mes (M)")
+            fig.add_hline(y=-5, line_dash="dash", line_color="#c0392b", annotation_text="umbral de reentrenamiento (-5 M)")
+            fig.update_layout(yaxis_title="M por mes", xaxis_title="meses desde el entrenamiento", showlegend=False,
+                              separators=",.")
+            b.plotly_chart(fig, width="stretch")
+        st.caption("La campaña de feb 2020 (bajas de abril, cuarentena) gana poco para todos los modelos porque se fueron muchos menos clientes; "
+                   "por eso el deterioro se mide contra el modelo reentrenado del mismo mes y no contra la ganancia absoluta.")
+
+# ------------------------------------------------------------------ reportes de cada mes
+with t_rep:
+    reps = sorted((S / "reportes").glob("reporte_*.md"))
+    if not reps:
+        st.info("Todavía no hay reportes.")
+    else:
+        meses_r = [int(f.stem.split("_")[1]) for f in reps]
+        mr = st.selectbox("Mes del reporte", meses_r[::-1], format_func=nombre_mes, key="mes_reporte")
+        txt = (S / "reportes" / f"reporte_{mr}.md").read_text(encoding="utf-8")
+        st.download_button(f"Descargar el reporte de {nombre_mes(mr)} (.md)", txt.encode("utf-8"),
+                           file_name=f"reporte_{mr}.md")
+        with st.container(border=True):
+            st.markdown(txt)
