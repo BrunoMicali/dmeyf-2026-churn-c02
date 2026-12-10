@@ -174,15 +174,37 @@ with t2:
         dd["modelo"] = dd["modelo"].map(nm)
         b.plotly_chart(px.bar(dd, x="mes", y="Δ meseta", color="modelo", barmode="group",
                               title="Diferencia de cada retador contra el entregado (M)"), width="stretch")
-    if len(G):
-        g = con_ic(G[G["modelo"].isin([CHAMP, "base_simple"])], P)
-        g = g.assign(modelo=g["modelo"].map(nm))
+        st.caption("Barras por debajo de 0: el retador ganó menos que el entregado ese mes.")
+        # rendimiento absoluto de cada modelo mes a mes (el entregado resaltado, con IC 90 %)
+        Rm = con_ic(R[~R["modelo"].str.startswith("respaldo")].copy(), P).sort_values("foto_mes")
+        Rm["Mes"] = Rm["foto_mes"].map(nombre_mes)
+        Rm["Modelo"] = Rm["modelo"].map(nm)
         a, b = st.columns(2)
-        fig = px.line(g, x="meses_desde_entrenamiento", y="d_meseta", color="modelo", markers=True,
-                      **barras_ic(g, "d_meseta"), title=f"Degradación: meseta contra «{nm(REF)}» (IC 90 %)")
-        fig.add_hline(y=0, line_dash="dot")
-        fig.add_hline(y=-5, line_dash="dash", line_color="red", annotation_text="umbral: reentrenar si 2 meses seguidos")
+        fig = px.line(Rm, x="Mes", y="ganancia_meseta", color="Modelo", markers=True,
+                      title="Rendimiento de cada modelo por mes (meseta, M)",
+                      category_orders={"Mes": list(dict.fromkeys(Rm["Mes"]))})
+        fig.for_each_trace(lambda t: t.update(line_width=4) if t.name == nm(CHAMP) else t.update(line_width=1.5, opacity=0.55))
+        e = barras_ic(Rm[Rm["modelo"] == CHAMP].assign(meseta=lambda d: d["ganancia_meseta"]), "meseta")
+        if e:
+            fig.update_traces(selector=dict(name=nm(CHAMP)),
+                              error_y=dict(type="data", array=e["error_y"].tolist(), arrayminus=e["error_y_minus"].tolist()))
+        fig.update_layout(yaxis_title="M por mes", xaxis_title="", legend_title="", separators=",.")
         a.plotly_chart(fig, width="stretch")
+        if len(G):
+            g = con_ic(G[G["modelo"].isin([CHAMP, "base_simple"])], P).sort_values("foto_mes")
+            g["Meses desde el entrenamiento"] = g["meses_desde_entrenamiento"].astype(str) + " (" + g["foto_mes"].map(nombre_mes) + ")"
+            g["Modelo"] = g["modelo"].map(nm)
+            fig = px.line(g, x="Meses desde el entrenamiento", y="d_meseta", color="Modelo", markers=True,
+                          **barras_ic(g, "d_meseta"),
+                          title=f"Degradación: ventaja contra «{nm(REF)}» (M, IC 90 %)")
+            fig.for_each_trace(lambda t: t.update(line_width=4, line_color="#27ae60") if t.name == nm(CHAMP)
+                               else t.update(line_width=1.5, line_dash="dot", line_color="#95a5a6"))
+            fig.add_hline(y=0, line_dash="dot")
+            fig.add_hline(y=-5, line_dash="dash", line_color="red", annotation_text="umbral: reentrenar si 2 meses seguidos")
+            fig.update_layout(yaxis_title="M por mes", legend_title="", separators=",.")
+            b.plotly_chart(fig, width="stretch")
+            st.caption(f"Arriba de 0, el modelo congelado le gana a uno reentrenado cada mes con datos nuevos: no se degradó. "
+                       f"La línea gris («{nm('base_simple')}») sirve de comparación: siempre queda abajo.")
 
 # ------------------------------------------------------------------ datos
 with t3:
