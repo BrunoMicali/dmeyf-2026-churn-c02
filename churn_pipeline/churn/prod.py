@@ -797,8 +797,9 @@ def process(ctx: Ctx, m: int, src: Path | None, deadline: float, quiet_history: 
                 log(f"  {m} · {name}: {info['segundos']} s, {info['variables']} variables")
             build_ensemble(ctx, m)
             nr = max([x.get("sin_rotas") or 0 for x in st["modelos"]] + [0])
-            if nr:
-                st["alertas"].append(f"adaptación: el retador con reentrenamiento se entrenó sin las {nr} variables rotas del mes")
+            ree = [x["modelo"] for x in st["modelos"] if ctx.cfg["models"].get(x["modelo"], {}).get("reentrena")]
+            if nr and ree:
+                st["alertas"].append(f"adaptación: {', '.join(ree)} se entrenó sin las {nr} variables rotas del mes")
                 if ctx.cfg.get("adapt", {}).get("arrastrar_rotas", False):
                     st["alertas"].append(f"adaptación: en los modelos congelados las {nr} variables rotas se completaron con "
                                          f"el valor de cada cliente en el mes anterior")
