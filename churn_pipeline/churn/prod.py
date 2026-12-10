@@ -241,7 +241,10 @@ def score_month(ctx: Ctx, name: str, m: int, deadline: float) -> dict | None:
             # modelo congelado: las rotas del mes se completan con el valor del cliente en m-1 en vez de NA
             # (estrés ampliado 2019, 20 semillas: +5 a +28 M/mes contra NA en los 5 escenarios)
             v["arrastrar"] = {"vars": sorted(rotas), "meses": [m]}
-    elif rotas and ctx.cfg.get("adapt", {}).get("drop_broken", True):
+    else:
+        if v.get("train_fijo"):   # respaldo: modelos propios de ESTE mes (dependen de qué variables están rotas en M)
+            v["_mdir"] = str(out / f"modelos_{m}")
+    if not v.get("_modelos") and rotas and ctx.cfg.get("adapt", {}).get("drop_broken", True):
         v["drop_broken_T"] = True   # adaptación: reentrenar sin las variables rotas del mes (ni sus lags / historia)
     t0 = time.perf_counter()
     store = bt.store_for(ctx.bt, v) if v.get("arrastrar") else ctx.store()   # arrastre m-1: store con transformación

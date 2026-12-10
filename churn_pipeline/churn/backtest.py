@@ -606,7 +606,7 @@ def run_fold(cfg: dict, v: dict, T: int, store: FrameStore) -> pl.DataFrame:
             continue
         if deadline is not None and time.time() > deadline:
             return None, dict(fold=T, seeds_done=len(done), seeds_total=len(seeds))
-        mdir = (Path(v["_modelos"]) if v.get("_modelos") else Path(v["_ck"]).parent / "modelos") \
+        mdir = (Path(v["_modelos"]) if v.get("_modelos") else Path(v.get("_mdir") or Path(v["_ck"]).parent / "modelos")) \
             if v.get("train_fijo") and (v.get("_ck") or v.get("_modelos")) else None
         need_files = [f"{n_}_{seed}.txt" for n_, _, _ in members] + ([f"baja3_{seed}.txt"] if v.get("baja3") else [])
         cached = mdir is not None and all((mdir / f).exists() for f in need_files)
